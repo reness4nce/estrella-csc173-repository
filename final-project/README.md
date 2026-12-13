@@ -1,106 +1,176 @@
-# [Project Title: e.g., Real-Time Object Detection for Waste Sorting]
-**CSC173 Intelligent Systems Final Project**  
-*Mindanao State University - Iligan Institute of Technology*  
-**Student:** [Your Full Name], [Student ID]  
-**Semester:** [e.g., AY 2025-2026 Sem 1]  
-[![Python](https://img.shields.io/badge/Python-3.8+-blue)](https://python.org) [![PyTorch](https://img.shields.io/badge/PyTorch-2.0-orange)](https://pytorch.org)
+# Seat Occupancy Classification in University Study Spaces: Comparing Chair-Only and Chair-and-Table Views Using MobileNetV2 (SeatSense)
 
-## Abstract
-[150-250 words: Summarize problem (e.g., "Urban waste sorting in Mindanao"), dataset, deep CV method (e.g., YOLOv8 fine-tuned on custom trash images), key results (e.g., 92% mAP), and contributions.][web:25][web:41]
+**CSC173 Intelligent Systems — Individual Final Project**  
+*Mindanao State University – Iligan Institute of Technology (MSU-IIT)*  
+**Student:** Rene Jr. C. Estrella, 2023-3418  
+**Milestone Status:** Development Progress Report (through Session 05 validation; Session 06 held-out test results are reserved for the final report)  
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://python.org) [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21.0-orange)](https://www.tensorflow.org/)
 
-## Table of Contents
-- [Introduction](#introduction)
-- [Related Work](#related-work)
-- [Methodology](#methodology)
-- [Experiments & Results](#experiments--results)
-- [Discussion](#discussion)
-- [Ethical Considerations](#ethical-considerations)
-- [Conclusion](#conclusion)
-- [Installation](#installation)
-- [References](#references)
+> **Progress milestone note:** This repository snapshot documents the SeatSense prototype through **Session 05 validation** (see [progress.md](progress.md) and [proposal.md](proposal.md)). Held-out Session 06 test results and private datasets are intentionally excluded from this commit.
 
-## Introduction
-### Problem Statement
-[Describe the real-world vision problem and why it matters locally (e.g., IoT waste systems in Iligan).]
+---
 
-### Objectives
-- [Objective 1: e.g., Achieve >90% detection accuracy]
-- [Objective 2: Integrate with decision logic]
-- [Objective 3: Deploy on edge device]
+## Overview
 
-![Problem Demo](images/problem_example.gif) [web:41]
+In university study areas, an empty chair can still be unavailable when a student leaves a laptop, bag, or personal items on the assigned tabletop. **SeatSense** is a fixed-camera computer vision prototype that classifies each of three seats at a study table as `available`, `occupied`, or `with_belongings`, and estimates the number of available seats per photo.
 
-## Related Work
-- [Paper 1: YOLOv8 for real-time detection [1]]
-- [Paper 2: Transfer learning on custom datasets [2]]
-- [Gap: Your unique approach, e.g., Mindanao-specific waste classes] [web:25]
+The controlled experiment compares three approaches under the same session-grouped splits, training settings, random seed (`173`), and batch order (with augmentation disabled):
+- **Baseline A (Majority):** Always predicts the most frequent training label (`available`).
+- **Baseline B (Chair-Only):** Frozen ImageNet-pretrained `MobileNetV2` + global average pooling + trainable 3-class softmax head on chair-only crops.
+- **Approach C (Chair-and-Table):** Same architecture and training protocol on paired crops that add each seat's assigned tabletop (with 14-pixel tabletop block averaging for privacy).
 
-## Methodology
-### Dataset
-- Source: [e.g., Custom 5K images + COCO subset]
-- Split: 70/15/15 train/val/test
-- Preprocessing: Augmentation, resizing to 640x640 [web:41]
+---
 
-### Architecture
-![Model Diagram](images/architecture.png)
-- Backbone: [e.g., CSPDarknet53]
-- Head: [e.g., YOLO detection layers]
-- Hyperparameters: Table below
+## Repository Structure (`final-project/`)
 
-| Parameter | Value |
-|-----------|-------|
-| Batch Size | 16 |
-| Learning Rate | 0.01 |
-| Epochs | 100 |
-| Optimizer | SGD |
+```text
+final-project/
+├── proposal.md                          # Project proposal and research design
+├── progress.md                          # Validation-stage progress report & experiment log
+├── README.md                            # Setup, reproduction commands, and project overview
+├── requirements.txt                     # Shared CLI script dependencies
+├── src/
+│   ├── prepare_dataset.py               # Alignment, privacy filtering, and paired 224×224 crop builder
+│   ├── run_sensitivity.py               # 3-seed validation-only sensitivity check (chair_only)
+│   └── run_main_experiment.py           # Main train/validation (and frozen test) CLI entry point
+├── configs/
+│   ├── roi_config.json                  # 1120×840 canvas, chair polygons, and per-photo tabletop alignment
+│   ├── training_sensitivity.json        # Matched seeds (173, 344, 899) and sensitivity exclusion
+│   └── training_main.json               # Main seed (173), hyperparameters, and session split protocol
+├── models/
+│   ├── seatsense_heads.npz              # Trained 3-class softmax head weights (chair_only & chair_and_table)
+│   └── training_results.json            # Session 05 validation metrics & checkpoint fingerprint (test_evaluated: false)
+├── results/
+│   └── pre_training_notes.txt           # Pre-training strap review and validation sensitivity protocol
+├── images/
+│   ├── dataset_distribution.png         # Session-grouped dataset split and class distribution
+│   └── validation_results.png           # Session 05 validation metrics and confusion matrices
+└── docs/
+    └── SeatSense-demo-preview.jpg       # Privacy-filtered study-region & demo preview (training example)
+```
 
-### Training Code Snippet
-train.py excerpt
-model = YOLO('yolov8n.pt')
-model.train(data='dataset.yaml', epochs=100, imgsz=640)
+*Raw photos (`data/raw/`), individual crops (`data/processed/`), and private stage archives are kept offline to protect participant privacy.*
 
+---
 
-## Experiments & Results
-### Metrics
-| Model | mAP@0.5 | Precision | Recall | Inference Time (ms) |
-|-------|---------|-----------|--------|---------------------|
-| Baseline (YOLOv8n) | 85% | 0.87 | 0.82 | 12 |
-| **Ours (Fine-tuned)** | **92%** | **0.94** | **0.89** | **15** |
+## Installation & Setup
 
-![Training Curve](images/loss_accuracy.png)
+The shared CLI scripts in `src/` were inspected with **Python 3.12** and trained using **TensorFlow 2.21.0**.
 
-### Demo
-![Detection Demo](demo/detection.gif)
-[Video: [CSC173_YourLastName_Final.mp4](demo/CSC173_YourLastName_Final.mp4)] [web:41]
+### 1. Create a virtual environment and install dependencies
 
-## Discussion
-- Strengths: [e.g., Handles occluded trash well]
-- Limitations: [e.g., Low-light performance]
-- Insights: [e.g., Data augmentation boosted +7% mAP] [web:25]
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-## Ethical Considerations
-- Bias: Dataset skewed toward plastic/metal; rural waste underrepresented
-- Privacy: No faces in training data
-- Misuse: Potential for surveillance if repurposed [web:41]
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Conclusion
-[Key achievements and 2-3 future directions, e.g., Deploy to Raspberry Pi for IoT.]
+`requirements.txt` installs:
+- `tensorflow==2.21.0` — frozen ImageNet `MobileNetV2` feature extraction and 3-class head training (`tf.keras`)
+- `numpy` — deterministic batch ordering and `.npz` checkpoint storage
+- `Pillow` — EXIF orientation, ROI masking, tabletop block averaging, and crop generation
 
-## Installation
-1. Clone repo: `git clone https://github.com/yourusername/your-csc173-repository/final-project/`
-2. Install deps: `pip install -r requirements.txt`
-3. Download weights: See `models/` or run `download_weights.sh` [web:22][web:25]
+*Note: Running training or sensitivity fits requires access to the public ImageNet `MobileNetV2` weights cached or downloaded by `tf.keras` on first use. Input validation checks (`check-train`, `--check-inputs`) run without importing TensorFlow.*
 
-**requirements.txt:**
-torch>=2.0
-ultralytics
-opencv-python
-albumentations
+---
+
+## Running the Train & Validation Pipeline
+
+> **Private dataset requirements:** Running the sensitivity check or main training/validation pipeline requires an **authorized local copy of the private SeatSense train/validation bundle** (`120` training seats across Sessions 01–04 and `30` validation seats from Session 05, formatted with `data/labels.csv` and paired `224×224` JPEGs under `data/processed/chair_only/` and `data/processed/chair_and_table/`). Rebuilding crops from scratch with `src/prepare_dataset.py` requires the **authorized raw photos (`data/raw/`) and verified photo-level CSV (`data/collection_verified.csv`)**.
+
+Run all commands from the `final-project/` directory and always point `--output` / `--bundle` to a **new, unused scratch directory** so frozen artifacts under `models/` and `results/` stay intact.
+
+### 1. Verify the train/validation input bundle (`check-train`)
+
+`src/run_main_experiment.py` (CLI entry point `main()`, line 244) enforces a stage-scoped dataset root containing **only** the `train` and `validation` splits (`120` training seats and `30` validation seats, with all 3 seats per photo and both crop views present):
+
+```bash
+python src/run_main_experiment.py check-train \
+  --root /path/to/authorized-train-val-dataset \
+  --config configs/training_main.json \
+  --output /path/to/unused-check-dir
+```
+
+Expected verification output (confirmed against the authorized train/validation bundle):
+```json
+{"checked": 150, "phase": "check-train", "split_counts": {"train": 120, "validation": 30}}
+```
+
+### 2. Reproduce main training & Session 05 validation (`train`)
+
+Trains both `chair_only` and `chair_and_table` classification heads on the `120` training seats using the frozen `MobileNetV2` backbone, evaluates both views plus the majority baseline on the `30` Session 05 validation seats, and writes a fresh `seatsense_heads.npz` and `training_results.json`:
+
+```bash
+python src/run_main_experiment.py train \
+  --root /path/to/authorized-train-val-dataset \
+  --config configs/training_main.json \
+  --output /path/to/scratch/train-replay
+```
+
+### 3. Verify & reproduce the pre-training sensitivity check (`run_sensitivity.py`)
+
+Runs the validation-only 3-seed check (`seeds = 173, 344, 899`) comparing keeping all `120` training seats vs. excluding `S02_IMG008_seat_2` (`119` seats) on `chair_only` crops:
+
+```bash
+# Lightweight input verification (no TensorFlow import)
+python src/run_sensitivity.py \
+  --project-root /path/to/authorized-train-val-dataset \
+  --config configs/training_sensitivity.json \
+  --labels /path/to/authorized-train-val-dataset/data/labels.csv \
+  --check-inputs
+
+# Full 3-seed validation sensitivity run
+python src/run_sensitivity.py \
+  --project-root /path/to/authorized-train-val-dataset \
+  --config configs/training_sensitivity.json \
+  --labels /path/to/authorized-train-val-dataset/data/labels.csv \
+  --output /path/to/scratch/sensitivity-replay.json
+```
+
+### 4. Rebuild paired crops from authorized raw photos (`prepare_dataset.py`)
+
+If starting from an authorized copy of the raw study-table photos (`data/raw/`) and verified photo-level CSV:
+
+```bash
+python src/prepare_dataset.py \
+  --source-project /path/to/authorized-raw-project \
+  --collection /path/to/authorized-raw-project/data/collection_verified.csv \
+  --config configs/roi_config.json \
+  --bundle /path/to/scratch/prepared-dataset
+```
+
+*Held-out Session 06 test commands (`check-test` / `test`) and results are reserved for the final report and are excluded from this progress milestone.*
+
+---
+
+## Preliminary Results (Session 05 Validation Only)
+
+Results below are recorded in [models/training_results.json](models/training_results.json) (`seed = 173`, `test_evaluated = false`, `30` validation seats across `10` photos, `21` unavailable seats). See [progress.md](progress.md) for per-class precision/recall/F1, confusion matrices, the 3-seed sensitivity check, and the full experiment log.
+
+| Approach | Epochs Run | False Availability Rate ↓ (Primary) | Available-Count MAE ↓ | Macro F1 ↑ (Target ≥ 0.80) | Accuracy ↑ |
+|---|---:|---:|---:|---:|---:|
+| **Baseline A:** Majority (`available`) | — | 100.0% (21/21) | 2.1 | 0.1538 | 30.0% (9/30) |
+| **Baseline B:** Chair-Only (`MobileNetV2`) | 14 | 23.8% (5/21) | 0.5 | **0.8144** | 80.0% (24/30) |
+| **Approach C:** Chair-and-Table (`MobileNetV2`) | 20 | **19.0% (4/21)** | **0.4** | 0.8084 | 80.0% (24/30) |
+
+---
+
+## Privacy, Scope & Attribution
+
+- **Privacy controls:** Non-study regions are masked out, tabletop surfaces use uniform 14-pixel block averaging to limit fine detail, EXIF metadata is removed from all crops, and raw/derived participant photos remain private.
+- **Scope & limitations:** SeatSense is a fixed-table, single-day course prototype at MSU-IIT (evaluation is session-grouped on the same capture day and does not claim cross-day or multi-site generalization). Independent academic project; unrelated to commercial products sharing a similar name.
+- **AI-use disclosure:** AI tools (ChatGPT and coding assistants) were used to help brainstorm the proposal structure, audit dataset/protocol documentation, and organize progress documentation and charts; all data collection, labeling, verification, and experimental runs were conducted by the student.
 
 ## References
-[1] Jocher, G., et al. "YOLOv8," Ultralytics, 2023.  
-[2] Deng, J., et al. "ImageNet: A large-scale hierarchical image database," CVPR, 2009. [web:25]
 
-## GitHub Pages
-View this project site: [https://jjmmontemayor.github.io/csc173-1s-2026/final-project/](https://jjmmontemayor.github.io/csc173-1s-2026/final-project/) [web:32]
-
+1. Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks.* CVPR 2018.
+2. Deng, J., et al. (2009). *ImageNet: A Large-Scale Hierarchical Image Database.* CVPR 2009.
+3. TensorFlow / Keras `MobileNetV2` API documentation: https://www.tensorflow.org/api_docs/python/tf/keras/applications/MobileNetV2

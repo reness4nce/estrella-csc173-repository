@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "primary_seed": 173,
+  "seed_rule": "Use the first prespecified sensitivity seed for both main models.",
+  "classes": [
+    "available",
+    "occupied",
+    "with_belongings"
+  ],
+  "training": {
+    "backbone": "MobileNetV2",
+    "weights": "imagenet",
+    "backbone_frozen": true,
+    "augmentation": "none",
+    "batch_size": 16,
+    "epochs": 20,
+    "patience": 4,
+    "learning_rate": 0.001,
+    "selection_metric": "validation loss",
+    "ordered_batches": "Permute the same 120 training seats once at the fixed seed and use the identical order for both views."
+  },
+  "train_sessions": [
+    "session_01",
+    "session_02",
+    "session_03",
+    "session_04"
+  ],
+  "validation_session": "session_05",
+  "test_session": "session_06",
+  "training_exclusions": [],
+  "freeze_test_after_training": true,
+  "test_table_only_policy": "Report two supported classes and zero available support, plus per-class F1 and counts."
+}

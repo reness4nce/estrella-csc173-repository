@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "representation": "chair_only",
+  "classes": [
+    "available",
+    "occupied",
+    "with_belongings"
+  ],
+  "expected_counts": {
+    "train": 120,
+    "validation": 30
+  },
+  "seeds": [
+    173,
+    344,
+    899
+  ],
+  "sensitivity_train_exclusion": [
+    "S02_IMG008_seat_2"
+  ],
+  "training": {
+    "backbone": "MobileNetV2",
+    "weights": "imagenet",
+    "backbone_frozen": true,
+    "augmentation": "none",
+    "ordered_batches": "For each seed, permute the complete training set once and remove the flagged sample only from the excluded arm. Preserve the order of shared rows.",
+    "batch_size": 16,
+    "epochs": 20,
+    "patience": 4,
+    "learning_rate": 0.001,
+    "selection_metric": "validation loss"
+  },
+  "metric": "Validation macro F1 over the three fixed classes.",
+  "comparison_rule": "Treat the absolute mean paired difference as immaterial for this check if it is at most the pooled within-condition sample standard deviation across the matched seeds. This is a descriptive rule, not an equivalence test."
+}

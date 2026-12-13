@@ -1,0 +1,8961 @@
+{
+  "schema_version": 1,
+  "coordinate_space": {
+    "width": 1120,
+    "height": 840,
+    "origin": "top_left",
+    "axes": "x increases right; y increases down",
+    "source_frame": 0,
+    "normalization": "Apply EXIF orientation, then resize to this canvas without changing the 4:3 aspect ratio."
+  },
+  "approved_reference_images": [
+    "S01_IMG001",
+    "S04_IMG010"
+  ],
+  "table_corner_order": [
+    "rear_left",
+    "rear_right",
+    "front_right",
+    "front_left"
+  ],
+  "per_photo_table_alignment": "Fit each image to one of the two approved empty training references using a similarity transform from matched static fixtures around the table, floor, divider and wall. Keep the approved chair polygons fixed. Visual review covered all frames, including those with fewer automatic matches.",
+  "seats": [
+    {
+      "seat_id": 1,
+      "position": "left",
+      "chair_polygon": [
+        [
+          200,
+          367
+        ],
+        [
+          438,
+          367
+        ],
+        [
+          438,
+          642
+        ],
+        [
+          120,
+          642
+        ],
+        [
+          120,
+          446
+        ],
+        [
+          200,
+          416
+        ]
+      ],
+      "crop_rectangle": [
+        116,
+        232,
+        484,
+        657
+      ],
+      "table_width_interval": [
+        0.008,
+        0.328
+      ]
+    },
+    {
+      "seat_id": 2,
+      "position": "center",
+      "chair_polygon": [
+        [
+          443,
+          367
+        ],
+        [
+          675,
+          367
+        ],
+        [
+          675,
+          651
+        ],
+        [
+          443,
+          651
+        ]
+      ],
+      "crop_rectangle": [
+        418,
+        232,
+        700,
+        657
+      ],
+      "table_width_interval": [
+        0.338,
+        0.662
+      ]
+    },
+    {
+      "seat_id": 3,
+      "position": "right",
+      "chair_polygon": [
+        [
+          680,
+          394
+        ],
+        [
+          977,
+          394
+        ],
+        [
+          977,
+          649
+        ],
+        [
+          680,
+          649
+        ]
+      ],
+      "crop_rectangle": [
+        620,
+        232,
+        989,
+        657
+      ],
+      "table_width_interval": [
+        0.672,
+        0.992
+      ]
+    }
+  ],
+  "table_depth_interval": [
+    0.014,
+    0.988
+  ],
+  "representations": {
+    "chair_only": "Keep the chair polygon and replace all other pixels with padding.",
+    "chair_and_table": "Keep the identical chair pixels and add only the corresponding tabletop polygon."
+  },
+  "crop_size": [
+    224,
+    224
+  ],
+  "interpolation": "LANCZOS, aspect ratio preserved and centered within the output",
+  "padding_rgb": [
+    32,
+    46,
+    62
+  ],
+  "privacy": {
+    "tabletop_filter": "Mask each seat section before uniformly reducing detail with block averaging.",
+    "tabletop_block_canvas_px": 14,
+    "metadata": "Do not copy EXIF data into the cropped images."
+  },
+  "photos": {
+    "S01_IMG001": {
+      "relative_path": "data/raw/session_01/S01_IMG001.jpeg",
+      "table_corners": [
+        [
+          283,
+          262
+        ],
+        [
+          829,
+          248
+        ],
+        [
+          915,
+          321
+        ],
+        [
+          202,
+          338
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            286,
+            263
+          ],
+          [
+            462,
+            258
+          ],
+          [
+            436,
+            332
+          ],
+          [
+            209,
+            337
+          ]
+        ],
+        [
+          [
+            467,
+            258
+          ],
+          [
+            645,
+            254
+          ],
+          [
+            674,
+            326
+          ],
+          [
+            443,
+            331
+          ]
+        ],
+        [
+          [
+            650,
+            254
+          ],
+          [
+            826,
+            249
+          ],
+          [
+            908,
+            320
+          ],
+          [
+            681,
+            326
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG001.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 19.8,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 0.02,
+        "max_error_px": 0.11,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 1.0,
+        "roll_degrees": -0.0,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 1.0
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 1.0
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 1.0
+          },
+          {
+            "name": "window-rail",
+            "ncc": 1.0
+          },
+          {
+            "name": "window-trim",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 1.0
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG002": {
+      "relative_path": "data/raw/session_01/S01_IMG002.jpg",
+      "table_corners": [
+        [
+          274.03,
+          262.44
+        ],
+        [
+          818.76,
+          246.17
+        ],
+        [
+          904.88,
+          318.65
+        ],
+        [
+          193.53,
+          338.61
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            452,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            338
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            635,
+            253
+          ],
+          [
+            664,
+            325
+          ],
+          [
+            434,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            253
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            898,
+            318
+          ],
+          [
+            671,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG002.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 14.786,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 2.05,
+        "max_error_px": 4.78,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9978,
+        "roll_degrees": -0.242,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.923
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.85
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.738
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.951
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.938
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.85
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.969
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.788
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.857
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.907
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.889
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.806
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.914
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.9
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG003": {
+      "relative_path": "data/raw/session_01/S01_IMG003.jpg",
+      "table_corners": [
+        [
+          277.87,
+          261.14
+        ],
+        [
+          823.08,
+          247.73
+        ],
+        [
+          908.88,
+          320.71
+        ],
+        [
+          196.91,
+          336.95
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            281,
+            262
+          ],
+          [
+            456,
+            258
+          ],
+          [
+            431,
+            331
+          ],
+          [
+            204,
+            336
+          ]
+        ],
+        [
+          [
+            462,
+            258
+          ],
+          [
+            639,
+            253
+          ],
+          [
+            668,
+            325
+          ],
+          [
+            438,
+            331
+          ]
+        ],
+        [
+          [
+            645,
+            253
+          ],
+          [
+            820,
+            249
+          ],
+          [
+            902,
+            320
+          ],
+          [
+            675,
+            325
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG003.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 14.197,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 1.37,
+        "max_error_px": 3.47,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9985,
+        "roll_degrees": 0.06,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.966
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.91
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.981
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.86
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.987
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.939
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.662
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.912
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.915
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.757
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.872
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.857
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.921
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG004": {
+      "relative_path": "data/raw/session_01/S01_IMG004.jpeg",
+      "table_corners": [
+        [
+          274.0,
+          261.97
+        ],
+        [
+          818.94,
+          245.61
+        ],
+        [
+          905.1,
+          318.1
+        ],
+        [
+          193.49,
+          338.19
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            452,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            257
+          ],
+          [
+            635,
+            252
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            898,
+            317
+          ],
+          [
+            671,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG004.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 14.304,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 1.97,
+        "max_error_px": 4.86,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9982,
+        "roll_degrees": -0.251,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.862
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.869
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.675
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.915
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.948
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.943
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.969
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.799
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.857
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.853
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.848
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.858
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.782
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.861
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG005": {
+      "relative_path": "data/raw/session_01/S01_IMG005.jpeg",
+      "table_corners": [
+        [
+          273.96,
+          261.39
+        ],
+        [
+          819.23,
+          245.21
+        ],
+        [
+          905.41,
+          317.77
+        ],
+        [
+          193.37,
+          337.62
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            262
+          ],
+          [
+            452,
+            257
+          ],
+          [
+            427,
+            330
+          ],
+          [
+            200,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            257
+          ],
+          [
+            635,
+            252
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            330
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            816,
+            246
+          ],
+          [
+            899,
+            317
+          ],
+          [
+            671,
+            323
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG005.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 14.93,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 2.02,
+        "max_error_px": 5.12,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9988,
+        "roll_degrees": -0.231,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.915
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.917
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.914
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.915
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.889
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.905
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.985
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.816
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.872
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.854
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.788
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.792
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.742
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.822
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG006": {
+      "relative_path": "data/raw/session_01/S01_IMG006.jpg",
+      "table_corners": [
+        [
+          274.42,
+          262.33
+        ],
+        [
+          819.33,
+          246.19
+        ],
+        [
+          905.45,
+          318.71
+        ],
+        [
+          193.88,
+          338.51
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            263
+          ],
+          [
+            453,
+            258
+          ],
+          [
+            428,
+            331
+          ],
+          [
+            201,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            636,
+            253
+          ],
+          [
+            665,
+            325
+          ],
+          [
+            435,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            253
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            899,
+            318
+          ],
+          [
+            672,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG006.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 14.044,
+        "inliers": 13,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 1.58,
+        "max_error_px": 3.18,
+        "spread_px": [
+          718,
+          652
+        ],
+        "scale": 0.9981,
+        "roll_degrees": -0.228,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.897
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.841
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.865
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.923
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.928
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.949
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.963
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.776
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.843
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.805
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.881
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.86
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.667
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG007": {
+      "relative_path": "data/raw/session_01/S01_IMG007.jpg",
+      "table_corners": [
+        [
+          274.16,
+          262.03
+        ],
+        [
+          818.96,
+          245.76
+        ],
+        [
+          905.08,
+          318.24
+        ],
+        [
+          193.65,
+          338.21
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            452,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            635,
+            252
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            898,
+            318
+          ],
+          [
+            671,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG007.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 13.983,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 1.87,
+        "max_error_px": 4.87,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9979,
+        "roll_degrees": -0.242,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.555
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.867
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.88
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.91
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.943
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.942
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.968
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.785
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.86
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.851
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.828
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.851
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.731
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.869
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG008": {
+      "relative_path": "data/raw/session_01/S01_IMG008.jpg",
+      "table_corners": [
+        [
+          273.8,
+          262.41
+        ],
+        [
+          818.61,
+          246.07
+        ],
+        [
+          904.75,
+          318.54
+        ],
+        [
+          193.3,
+          338.61
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            452,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            338
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            635,
+            253
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            331
+          ]
+        ],
+        [
+          [
+            640,
+            252
+          ],
+          [
+            815,
+            247
+          ],
+          [
+            898,
+            318
+          ],
+          [
+            671,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG008.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 13.829,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 2.0,
+        "max_error_px": 4.88,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9979,
+        "roll_degrees": -0.249,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.89
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.836
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.958
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.943
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.975
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.965
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.764
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.841
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.891
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.881
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.853
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.866
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.888
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG009": {
+      "relative_path": "data/raw/session_01/S01_IMG009.jpg",
+      "table_corners": [
+        [
+          274.09,
+          262.09
+        ],
+        [
+          819.22,
+          245.94
+        ],
+        [
+          905.38,
+          318.49
+        ],
+        [
+          193.52,
+          338.3
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            453,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            635,
+            252
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            899,
+            318
+          ],
+          [
+            672,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG009.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 13.756,
+        "inliers": 13,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 1.4,
+        "max_error_px": 3.17,
+        "spread_px": [
+          718,
+          652
+        ],
+        "scale": 0.9985,
+        "roll_degrees": -0.228,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.832
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.854
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.903
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.882
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.945
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.919
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.977
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.774
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.855
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.814
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.842
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.817
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.625
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S01_IMG010": {
+      "relative_path": "data/raw/session_01/S01_IMG010.jpg",
+      "table_corners": [
+        [
+          275.57,
+          262.58
+        ],
+        [
+          819.04,
+          246.09
+        ],
+        [
+          904.99,
+          318.36
+        ],
+        [
+          195.28,
+          338.61
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            264
+          ],
+          [
+            453,
+            258
+          ],
+          [
+            428,
+            331
+          ],
+          [
+            202,
+            338
+          ]
+        ],
+        [
+          [
+            459,
+            258
+          ],
+          [
+            636,
+            253
+          ],
+          [
+            665,
+            324
+          ],
+          [
+            435,
+            331
+          ]
+        ],
+        [
+          [
+            641,
+            253
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            898,
+            318
+          ],
+          [
+            672,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_01/S01_IMG010.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 11.628,
+        "inliers": 12,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 1.65,
+        "max_error_px": 3.93,
+        "spread_px": [
+          730,
+          654
+        ],
+        "scale": 0.9955,
+        "roll_degrees": -0.269,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.843
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.857
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.939
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.958
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.963
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.706
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.862
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.822
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.786
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.85
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.642
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.886
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG001": {
+      "relative_path": "data/raw/session_02/S02_IMG001.jpeg",
+      "table_corners": [
+        [
+          275.05,
+          261.64
+        ],
+        [
+          819.69,
+          245.27
+        ],
+        [
+          905.8,
+          317.72
+        ],
+        [
+          194.57,
+          337.82
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            263
+          ],
+          [
+            453,
+            257
+          ],
+          [
+            428,
+            330
+          ],
+          [
+            201,
+            337
+          ]
+        ],
+        [
+          [
+            459,
+            257
+          ],
+          [
+            636,
+            252
+          ],
+          [
+            665,
+            324
+          ],
+          [
+            435,
+            330
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            817,
+            246
+          ],
+          [
+            899,
+            317
+          ],
+          [
+            672,
+            323
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG001.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 12.041,
+        "inliers": 12,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 1.42,
+        "max_error_px": 4.31,
+        "spread_px": [
+          718,
+          652
+        ],
+        "scale": 0.9976,
+        "roll_degrees": -0.253,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.914
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.872
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.952
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.495
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.925
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.967
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.726
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.944
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.902
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.761
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.767
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.799
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG002": {
+      "relative_path": "data/raw/session_02/S02_IMG002.jpeg",
+      "table_corners": [
+        [
+          277.88,
+          261.34
+        ],
+        [
+          823.09,
+          247.92
+        ],
+        [
+          908.88,
+          320.9
+        ],
+        [
+          196.92,
+          337.14
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            281,
+            262
+          ],
+          [
+            456,
+            258
+          ],
+          [
+            431,
+            331
+          ],
+          [
+            204,
+            336
+          ]
+        ],
+        [
+          [
+            462,
+            258
+          ],
+          [
+            639,
+            253
+          ],
+          [
+            668,
+            326
+          ],
+          [
+            438,
+            331
+          ]
+        ],
+        [
+          [
+            645,
+            253
+          ],
+          [
+            820,
+            249
+          ],
+          [
+            902,
+            320
+          ],
+          [
+            675,
+            325
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG002.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 13.71,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 1.4,
+        "max_error_px": 3.65,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9985,
+        "roll_degrees": 0.059,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.929
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.902
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.988
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.79
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.989
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.95
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.663
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.912
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.909
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.69
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.933
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.77
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.888
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG003": {
+      "relative_path": "data/raw/session_02/S02_IMG003.jpeg",
+      "table_corners": [
+        [
+          273.7,
+          260.98
+        ],
+        [
+          818.59,
+          244.54
+        ],
+        [
+          904.76,
+          317.01
+        ],
+        [
+          193.2,
+          337.2
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            262
+          ],
+          [
+            452,
+            257
+          ],
+          [
+            427,
+            330
+          ],
+          [
+            200,
+            336
+          ]
+        ],
+        [
+          [
+            458,
+            256
+          ],
+          [
+            635,
+            251
+          ],
+          [
+            664,
+            323
+          ],
+          [
+            434,
+            329
+          ]
+        ],
+        [
+          [
+            640,
+            251
+          ],
+          [
+            815,
+            246
+          ],
+          [
+            898,
+            316
+          ],
+          [
+            671,
+            323
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG003.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 12.944,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 2.19,
+        "max_error_px": 5.01,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9981,
+        "roll_degrees": -0.26,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.982
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.755
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.955
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.795
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.849
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.989
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.803
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.89
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.891
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.667
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.821
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.869
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.897
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG004": {
+      "relative_path": "data/raw/session_02/S02_IMG004.jpeg",
+      "table_corners": [
+        [
+          278.36,
+          261.82
+        ],
+        [
+          823.49,
+          248.09
+        ],
+        [
+          909.32,
+          321.02
+        ],
+        [
+          197.45,
+          337.66
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            282,
+            263
+          ],
+          [
+            457,
+            258
+          ],
+          [
+            431,
+            331
+          ],
+          [
+            204,
+            337
+          ]
+        ],
+        [
+          [
+            462,
+            258
+          ],
+          [
+            640,
+            254
+          ],
+          [
+            668,
+            326
+          ],
+          [
+            438,
+            331
+          ]
+        ],
+        [
+          [
+            645,
+            254
+          ],
+          [
+            820,
+            249
+          ],
+          [
+            903,
+            320
+          ],
+          [
+            675,
+            326
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG004.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 11.101,
+        "inliers": 11,
+        "matches": 11,
+        "table_inliers": 5,
+        "median_error_px": 1.13,
+        "max_error_px": 2.6,
+        "spread_px": [
+          730,
+          654
+        ],
+        "scale": 0.9984,
+        "roll_degrees": 0.027,
+        "anchors": [
+          {
+            "name": "table-right-rear",
+            "ncc": 0.888
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.985
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.979
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.921
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.654
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.851
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.947
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.737
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.952
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.821
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.868
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG005": {
+      "relative_path": "data/raw/session_02/S02_IMG005.jpeg",
+      "table_corners": [
+        [
+          278.32,
+          261.42
+        ],
+        [
+          823.24,
+          248.04
+        ],
+        [
+          908.99,
+          320.99
+        ],
+        [
+          197.4,
+          337.18
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            282,
+            262
+          ],
+          [
+            457,
+            258
+          ],
+          [
+            431,
+            331
+          ],
+          [
+            204,
+            336
+          ]
+        ],
+        [
+          [
+            462,
+            258
+          ],
+          [
+            639,
+            254
+          ],
+          [
+            668,
+            326
+          ],
+          [
+            438,
+            331
+          ]
+        ],
+        [
+          [
+            645,
+            253
+          ],
+          [
+            820,
+            249
+          ],
+          [
+            902,
+            320
+          ],
+          [
+            675,
+            325
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG005.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 10.839,
+        "inliers": 11,
+        "matches": 11,
+        "table_inliers": 5,
+        "median_error_px": 1.3,
+        "max_error_px": 3.41,
+        "spread_px": [
+          730,
+          654
+        ],
+        "scale": 0.998,
+        "roll_degrees": 0.062,
+        "anchors": [
+          {
+            "name": "table-right-rear",
+            "ncc": 0.889
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.987
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.985
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.931
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.719
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.874
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.936
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.702
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.931
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.608
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.866
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG006": {
+      "relative_path": "data/raw/session_02/S02_IMG006.jpeg",
+      "table_corners": [
+        [
+          274.83,
+          265.39
+        ],
+        [
+          819.48,
+          249.09
+        ],
+        [
+          905.59,
+          321.55
+        ],
+        [
+          194.35,
+          341.55
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            459,
+            261
+          ],
+          [
+            636,
+            256
+          ],
+          [
+            665,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            899,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG006.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 15.653,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 1.97,
+        "max_error_px": 3.41,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9976,
+        "roll_degrees": -0.246,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.979
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.946
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.929
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.982
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.8
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.972
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.952
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.86
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.984
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.812
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.815
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.801
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.693
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.828
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG007": {
+      "relative_path": "data/raw/session_02/S02_IMG007.jpeg",
+      "table_corners": [
+        [
+          274.24,
+          261.93
+        ],
+        [
+          819.04,
+          245.78
+        ],
+        [
+          905.16,
+          318.29
+        ],
+        [
+          193.71,
+          338.09
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            277,
+            263
+          ],
+          [
+            453,
+            258
+          ],
+          [
+            427,
+            331
+          ],
+          [
+            200,
+            337
+          ]
+        ],
+        [
+          [
+            458,
+            258
+          ],
+          [
+            635,
+            252
+          ],
+          [
+            664,
+            324
+          ],
+          [
+            434,
+            330
+          ]
+        ],
+        [
+          [
+            641,
+            252
+          ],
+          [
+            816,
+            247
+          ],
+          [
+            898,
+            318
+          ],
+          [
+            671,
+            324
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG007.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 11.251,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 2.31,
+        "max_error_px": 5.1,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9979,
+        "roll_degrees": -0.229,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.84
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.855
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.555
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.944
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.484
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.966
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.758
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.855
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.85
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.815
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.86
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.724
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.848
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG008": {
+      "relative_path": "data/raw/session_02/S02_IMG008.jpeg",
+      "table_corners": [
+        [
+          274.85,
+          265.37
+        ],
+        [
+          819.28,
+          249.27
+        ],
+        [
+          905.33,
+          321.73
+        ],
+        [
+          194.37,
+          341.48
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            459,
+            261
+          ],
+          [
+            636,
+            256
+          ],
+          [
+            665,
+            328
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            256
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            899,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG008.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 12.049,
+        "inliers": 12,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 2.34,
+        "max_error_px": 4.02,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9972,
+        "roll_degrees": -0.225,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.984
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.723
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.911
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.822
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.954
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.857
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.975
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.84
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.798
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.812
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.712
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.861
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG009": {
+      "relative_path": "data/raw/session_02/S02_IMG009.jpeg",
+      "table_corners": [
+        [
+          278.24,
+          260.67
+        ],
+        [
+          824.01,
+          247.3
+        ],
+        [
+          909.89,
+          320.36
+        ],
+        [
+          197.19,
+          336.54
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            281,
+            262
+          ],
+          [
+            457,
+            257
+          ],
+          [
+            431,
+            330
+          ],
+          [
+            204,
+            336
+          ]
+        ],
+        [
+          [
+            462,
+            257
+          ],
+          [
+            640,
+            253
+          ],
+          [
+            669,
+            325
+          ],
+          [
+            438,
+            330
+          ]
+        ],
+        [
+          [
+            645,
+            253
+          ],
+          [
+            821,
+            248
+          ],
+          [
+            903,
+            320
+          ],
+          [
+            676,
+            325
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG009.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 12.931,
+        "inliers": 12,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 1.07,
+        "max_error_px": 2.18,
+        "spread_px": [
+          730,
+          654
+        ],
+        "scale": 0.9996,
+        "roll_degrees": 0.066,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.929
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.909
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.966
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.961
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.942
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.675
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.914
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.956
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.751
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.96
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.68
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.903
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S02_IMG010": {
+      "relative_path": "data/raw/session_02/S02_IMG010.jpeg",
+      "table_corners": [
+        [
+          276.15,
+          261.84
+        ],
+        [
+          822.31,
+          246.94
+        ],
+        [
+          908.46,
+          319.83
+        ],
+        [
+          195.25,
+          338.0
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            263
+          ],
+          [
+            455,
+            258
+          ],
+          [
+            429,
+            331
+          ],
+          [
+            202,
+            337
+          ]
+        ],
+        [
+          [
+            460,
+            258
+          ],
+          [
+            638,
+            253
+          ],
+          [
+            667,
+            325
+          ],
+          [
+            437,
+            331
+          ]
+        ],
+        [
+          [
+            644,
+            253
+          ],
+          [
+            819,
+            248
+          ],
+          [
+            902,
+            319
+          ],
+          [
+            674,
+            325
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_02/S02_IMG010.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 9.583,
+        "inliers": 12,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 1.62,
+        "max_error_px": 3.74,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 1.0003,
+        "roll_degrees": -0.094,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.802
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.837
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.62
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.52
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.83
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.764
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.934
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.622
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.929
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.818
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.846
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.868
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG001": {
+      "relative_path": "data/raw/session_03/S03_IMG001.jpg",
+      "table_corners": [
+        [
+          275.94,
+          267.47
+        ],
+        [
+          819.11,
+          250.58
+        ],
+        [
+          905.07,
+          322.75
+        ],
+        [
+          195.76,
+          343.53
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            268
+          ],
+          [
+            454,
+            263
+          ],
+          [
+            429,
+            336
+          ],
+          [
+            202,
+            342
+          ]
+        ],
+        [
+          [
+            459,
+            263
+          ],
+          [
+            636,
+            257
+          ],
+          [
+            665,
+            329
+          ],
+          [
+            436,
+            336
+          ]
+        ],
+        [
+          [
+            641,
+            257
+          ],
+          [
+            816,
+            252
+          ],
+          [
+            898,
+            322
+          ],
+          [
+            672,
+            329
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG001.jpg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 11.803,
+        "inliers": 11,
+        "matches": 12,
+        "table_inliers": 5,
+        "median_error_px": 2.12,
+        "max_error_px": 3.92,
+        "spread_px": [
+          706,
+          654
+        ],
+        "scale": 0.995,
+        "roll_degrees": -0.312,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.897
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.864
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.925
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.945
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.943
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.982
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.937
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.885
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.887
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.73
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.828
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG002": {
+      "relative_path": "data/raw/session_03/S03_IMG002.jpeg",
+      "table_corners": [
+        [
+          274.9,
+          265.12
+        ],
+        [
+          819.19,
+          248.89
+        ],
+        [
+          905.23,
+          321.31
+        ],
+        [
+          194.47,
+          341.23
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            459,
+            261
+          ],
+          [
+            636,
+            255
+          ],
+          [
+            665,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            899,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG002.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 15.024,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 2.07,
+        "max_error_px": 3.87,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.997,
+        "roll_degrees": -0.24,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.99
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.708
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.909
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.981
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.856
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.966
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.965
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.854
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.976
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.838
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.701
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.792
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.833
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.818
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG003": {
+      "relative_path": "data/raw/session_03/S03_IMG003.jpeg",
+      "table_corners": [
+        [
+          274.57,
+          265.11
+        ],
+        [
+          819.07,
+          248.84
+        ],
+        [
+          905.15,
+          321.28
+        ],
+        [
+          194.11,
+          341.26
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            458,
+            261
+          ],
+          [
+            635,
+            255
+          ],
+          [
+            664,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            898,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG003.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 13.966,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 1.6,
+        "max_error_px": 3.63,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9974,
+        "roll_degrees": -0.243,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.819
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.901
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.98
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.904
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.964
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.975
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.791
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.959
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.838
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.827
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.805
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.932
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.877
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG004": {
+      "relative_path": "data/raw/session_03/S03_IMG004.jpeg",
+      "table_corners": [
+        [
+          275.44,
+          265.99
+        ],
+        [
+          819.03,
+          249.1
+        ],
+        [
+          905.05,
+          321.33
+        ],
+        [
+          195.2,
+          342.1
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            267
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            202,
+            341
+          ]
+        ],
+        [
+          [
+            459,
+            261
+          ],
+          [
+            636,
+            256
+          ],
+          [
+            665,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            256
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            898,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG004.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 12.044,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 2.35,
+        "max_error_px": 3.86,
+        "spread_px": [
+          730,
+          654
+        ],
+        "scale": 0.9957,
+        "roll_degrees": -0.31,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.534
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.598
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.925
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.979
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.974
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.951
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.598
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.982
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.841
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.694
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.802
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.86
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.876
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG005": {
+      "relative_path": "data/raw/session_03/S03_IMG005.jpeg",
+      "table_corners": [
+        [
+          275.5,
+          267.32
+        ],
+        [
+          818.86,
+          249.4
+        ],
+        [
+          905.0,
+          321.44
+        ],
+        [
+          195.43,
+          343.56
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            268
+          ],
+          [
+            453,
+            262
+          ],
+          [
+            428,
+            335
+          ],
+          [
+            202,
+            342
+          ]
+        ],
+        [
+          [
+            459,
+            262
+          ],
+          [
+            636,
+            256
+          ],
+          [
+            665,
+            328
+          ],
+          [
+            436,
+            335
+          ]
+        ],
+        [
+          [
+            641,
+            256
+          ],
+          [
+            816,
+            251
+          ],
+          [
+            898,
+            321
+          ],
+          [
+            672,
+            328
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG005.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 10.396,
+        "inliers": 10,
+        "matches": 11,
+        "table_inliers": 4,
+        "median_error_px": 1.95,
+        "max_error_px": 2.98,
+        "spread_px": [
+          706,
+          654
+        ],
+        "scale": 0.9954,
+        "roll_degrees": -0.42,
+        "anchors": [
+          {
+            "name": "table-right-rear",
+            "ncc": 0.898
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.98
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.969
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.967
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.969
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.83
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.735
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.802
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.898
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.823
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG006": {
+      "relative_path": "data/raw/session_03/S03_IMG006.jpeg",
+      "table_corners": [
+        [
+          275.31,
+          268.08
+        ],
+        [
+          818.73,
+          250.22
+        ],
+        [
+          904.87,
+          322.28
+        ],
+        [
+          195.22,
+          344.32
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            279,
+            269
+          ],
+          [
+            453,
+            263
+          ],
+          [
+            428,
+            336
+          ],
+          [
+            202,
+            343
+          ]
+        ],
+        [
+          [
+            459,
+            263
+          ],
+          [
+            635,
+            257
+          ],
+          [
+            665,
+            329
+          ],
+          [
+            435,
+            336
+          ]
+        ],
+        [
+          [
+            641,
+            257
+          ],
+          [
+            816,
+            251
+          ],
+          [
+            898,
+            322
+          ],
+          [
+            672,
+            329
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG006.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 5.727,
+        "inliers": 7,
+        "matches": 7,
+        "table_inliers": 1,
+        "median_error_px": 1.73,
+        "max_error_px": 3.36,
+        "spread_px": [
+          706,
+          654
+        ],
+        "scale": 0.9955,
+        "roll_degrees": -0.413,
+        "anchors": [
+          {
+            "name": "divider-right-top",
+            "ncc": 0.953
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.956
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.875
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.787
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.804
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.717
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.871
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S03_IMG007": {
+      "relative_path": "data/raw/session_03/S03_IMG007.jpeg",
+      "table_corners": [
+        [
+          274.5,
+          265.42
+        ],
+        [
+          819.03,
+          248.97
+        ],
+        [
+          905.13,
+          321.39
+        ],
+        [
+          194.06,
+          341.59
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            341
+          ]
+        ],
+        [
+          [
+            458,
+            261
+          ],
+          [
+            635,
+            256
+          ],
+          [
+            664,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            898,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG007.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 7.962,
+        "inliers": 9,
+        "matches": 10,
+        "table_inliers": 3,
+        "median_error_px": 2.29,
+        "max_error_px": 3.86,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9974,
+        "roll_degrees": -0.261,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.977
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.808
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.867
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.975
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.841
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.805
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.825
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.699
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.836
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG008": {
+      "relative_path": "data/raw/session_03/S03_IMG008.jpeg",
+      "table_corners": [
+        [
+          274.47,
+          265.29
+        ],
+        [
+          819.04,
+          248.89
+        ],
+        [
+          905.15,
+          321.33
+        ],
+        [
+          194.01,
+          341.46
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            458,
+            261
+          ],
+          [
+            635,
+            255
+          ],
+          [
+            664,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            898,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG008.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 9.359,
+        "inliers": 10,
+        "matches": 10,
+        "table_inliers": 4,
+        "median_error_px": 2.31,
+        "max_error_px": 3.35,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9975,
+        "roll_degrees": -0.256,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.981
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.809
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.938
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.872
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.983
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.846
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.775
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.809
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.752
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.822
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S03_IMG009": {
+      "relative_path": "data/raw/session_03/S03_IMG009.jpeg",
+      "table_corners": [
+        [
+          275.21,
+          266.89
+        ],
+        [
+          819.67,
+          250.97
+        ],
+        [
+          905.69,
+          323.46
+        ],
+        [
+          194.7,
+          342.97
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            268
+          ],
+          [
+            453,
+            263
+          ],
+          [
+            428,
+            336
+          ],
+          [
+            201,
+            342
+          ]
+        ],
+        [
+          [
+            459,
+            263
+          ],
+          [
+            636,
+            257
+          ],
+          [
+            665,
+            329
+          ],
+          [
+            435,
+            335
+          ]
+        ],
+        [
+          [
+            642,
+            257
+          ],
+          [
+            816,
+            252
+          ],
+          [
+            899,
+            323
+          ],
+          [
+            672,
+            329
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG009.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 4.781,
+        "inliers": 5,
+        "matches": 9,
+        "table_inliers": 1,
+        "median_error_px": 2.39,
+        "max_error_px": 2.7,
+        "spread_px": [
+          596,
+          652
+        ],
+        "scale": 0.9973,
+        "roll_degrees": -0.206,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.934
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.965
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.869
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.815
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.714
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S03_IMG010": {
+      "relative_path": "data/raw/session_03/S03_IMG010.jpeg",
+      "table_corners": [
+        [
+          274.98,
+          265.02
+        ],
+        [
+          819.35,
+          248.83
+        ],
+        [
+          905.4,
+          321.27
+        ],
+        [
+          194.52,
+          341.14
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            278,
+            266
+          ],
+          [
+            453,
+            261
+          ],
+          [
+            428,
+            334
+          ],
+          [
+            201,
+            340
+          ]
+        ],
+        [
+          [
+            459,
+            261
+          ],
+          [
+            636,
+            255
+          ],
+          [
+            665,
+            327
+          ],
+          [
+            435,
+            334
+          ]
+        ],
+        [
+          [
+            641,
+            255
+          ],
+          [
+            816,
+            250
+          ],
+          [
+            899,
+            321
+          ],
+          [
+            672,
+            327
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_03/S03_IMG010.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S01_IMG001",
+        "score": 11.2,
+        "inliers": 11,
+        "matches": 11,
+        "table_inliers": 5,
+        "median_error_px": 2.27,
+        "max_error_px": 3.63,
+        "spread_px": [
+          764,
+          654
+        ],
+        "scale": 0.9971,
+        "roll_degrees": -0.235,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.989
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.937
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.858
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.957
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.855
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.978
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.827
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.703
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.789
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.844
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.853
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG001": {
+      "relative_path": "data/raw/session_04/S04_IMG001.jpeg",
+      "table_corners": [
+        [
+          292.3,
+          282.28
+        ],
+        [
+          839.06,
+          281.89
+        ],
+        [
+          920.04,
+          347.54
+        ],
+        [
+          209.65,
+          348.34
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            296,
+            283
+          ],
+          [
+            471,
+            283
+          ],
+          [
+            443,
+            347
+          ],
+          [
+            216,
+            348
+          ]
+        ],
+        [
+          [
+            477,
+            283
+          ],
+          [
+            655,
+            283
+          ],
+          [
+            680,
+            347
+          ],
+          [
+            450,
+            347
+          ]
+        ],
+        [
+          [
+            660,
+            283
+          ],
+          [
+            836,
+            283
+          ],
+          [
+            913,
+            347
+          ],
+          [
+            687,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG001.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 15.128,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.57,
+        "max_error_px": 1.56,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9977,
+        "roll_degrees": -0.145,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.978
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.859
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.949
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.981
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.948
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.955
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.972
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.919
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.939
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.851
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.876
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.825
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.852
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG002": {
+      "relative_path": "data/raw/session_04/S04_IMG002.jpeg",
+      "table_corners": [
+        [
+          291.07,
+          281.48
+        ],
+        [
+          838.63,
+          280.9
+        ],
+        [
+          919.76,
+          346.61
+        ],
+        [
+          208.33,
+          347.67
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            294,
+            282
+          ],
+          [
+            470,
+            282
+          ],
+          [
+            442,
+            347
+          ],
+          [
+            215,
+            347
+          ]
+        ],
+        [
+          [
+            476,
+            282
+          ],
+          [
+            654,
+            282
+          ],
+          [
+            679,
+            346
+          ],
+          [
+            449,
+            347
+          ]
+        ],
+        [
+          [
+            659,
+            282
+          ],
+          [
+            835,
+            282
+          ],
+          [
+            913,
+            346
+          ],
+          [
+            686,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG002.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 7.459,
+        "inliers": 8,
+        "matches": 11,
+        "table_inliers": 3,
+        "median_error_px": 0.7,
+        "max_error_px": 1.2,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9992,
+        "roll_degrees": -0.165,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.85
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.852
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.812
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.933
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.941
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.821
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.835
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.891
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG003": {
+      "relative_path": "data/raw/session_04/S04_IMG003.JPG",
+      "table_corners": [
+        [
+          291.21,
+          281.42
+        ],
+        [
+          838.68,
+          280.92
+        ],
+        [
+          919.78,
+          346.64
+        ],
+        [
+          208.47,
+          347.58
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            294,
+            282
+          ],
+          [
+            470,
+            282
+          ],
+          [
+            442,
+            346
+          ],
+          [
+            215,
+            347
+          ]
+        ],
+        [
+          [
+            476,
+            282
+          ],
+          [
+            654,
+            282
+          ],
+          [
+            679,
+            346
+          ],
+          [
+            449,
+            346
+          ]
+        ],
+        [
+          [
+            659,
+            282
+          ],
+          [
+            835,
+            282
+          ],
+          [
+            913,
+            346
+          ],
+          [
+            686,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG003.JPG",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 5.848,
+        "inliers": 7,
+        "matches": 11,
+        "table_inliers": 2,
+        "median_error_px": 0.75,
+        "max_error_px": 1.25,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.999,
+        "roll_degrees": -0.157,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.854
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.619
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.936
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.912
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.832
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.832
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.89
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S04_IMG004": {
+      "relative_path": "data/raw/session_04/S04_IMG004.JPG",
+      "table_corners": [
+        [
+          290.94,
+          281.19
+        ],
+        [
+          838.75,
+          280.8
+        ],
+        [
+          919.89,
+          346.57
+        ],
+        [
+          208.14,
+          347.38
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            294,
+            282
+          ],
+          [
+            470,
+            282
+          ],
+          [
+            442,
+            346
+          ],
+          [
+            215,
+            347
+          ]
+        ],
+        [
+          [
+            476,
+            282
+          ],
+          [
+            654,
+            282
+          ],
+          [
+            679,
+            346
+          ],
+          [
+            449,
+            346
+          ]
+        ],
+        [
+          [
+            659,
+            282
+          ],
+          [
+            835,
+            282
+          ],
+          [
+            913,
+            346
+          ],
+          [
+            686,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG004.JPG",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 8.376,
+        "inliers": 9,
+        "matches": 12,
+        "table_inliers": 4,
+        "median_error_px": 0.99,
+        "max_error_px": 1.11,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9996,
+        "roll_degrees": -0.145,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.454
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.972
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.83
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.831
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.927
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.919
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.827
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.863
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.892
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG005": {
+      "relative_path": "data/raw/session_04/S04_IMG005.JPG",
+      "table_corners": [
+        [
+          291.4,
+          281.06
+        ],
+        [
+          838.89,
+          280.86
+        ],
+        [
+          919.96,
+          346.62
+        ],
+        [
+          208.62,
+          347.18
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            295,
+            282
+          ],
+          [
+            471,
+            282
+          ],
+          [
+            442,
+            346
+          ],
+          [
+            215,
+            346
+          ]
+        ],
+        [
+          [
+            476,
+            282
+          ],
+          [
+            654,
+            282
+          ],
+          [
+            679,
+            346
+          ],
+          [
+            449,
+            346
+          ]
+        ],
+        [
+          [
+            660,
+            282
+          ],
+          [
+            836,
+            282
+          ],
+          [
+            913,
+            346
+          ],
+          [
+            686,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG005.JPG",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 8.571,
+        "inliers": 8,
+        "matches": 11,
+        "table_inliers": 3,
+        "median_error_px": 0.67,
+        "max_error_px": 1.44,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9991,
+        "roll_degrees": -0.126,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.9
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.977
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.825
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.925
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.908
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.832
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.879
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.877
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG006": {
+      "relative_path": "data/raw/session_04/S04_IMG006.jpeg",
+      "table_corners": [
+        [
+          294.09,
+          279.9
+        ],
+        [
+          842.14,
+          280.96
+        ],
+        [
+          923.13,
+          346.98
+        ],
+        [
+          211.08,
+          345.9
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            345
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            345
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG006.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 13.052,
+        "inliers": 11,
+        "matches": 11,
+        "table_inliers": 5,
+        "median_error_px": 0.1,
+        "max_error_px": 0.34,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 1.0001,
+        "roll_degrees": 0.006,
+        "anchors": [
+          {
+            "name": "table-right-rear",
+            "ncc": 0.94
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.869
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.994
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.997
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.911
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.953
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.996
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.961
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.98
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.965
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.975
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG007": {
+      "relative_path": "data/raw/session_04/S04_IMG007.jpeg",
+      "table_corners": [
+        [
+          294.16,
+          280.12
+        ],
+        [
+          842.12,
+          281.21
+        ],
+        [
+          923.1,
+          347.22
+        ],
+        [
+          211.16,
+          346.1
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG007.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 13.19,
+        "inliers": 11,
+        "matches": 11,
+        "table_inliers": 5,
+        "median_error_px": 0.13,
+        "max_error_px": 0.27,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.9999,
+        "roll_degrees": 0.01,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.991
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.976
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.952
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.989
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.802
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.959
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.987
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.973
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.968
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.974
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.963
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG008": {
+      "relative_path": "data/raw/session_04/S04_IMG008.JPG",
+      "table_corners": [
+        [
+          294.07,
+          280.13
+        ],
+        [
+          841.98,
+          281.06
+        ],
+        [
+          922.98,
+          347.04
+        ],
+        [
+          211.09,
+          346.13
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG008.JPG",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 8.759,
+        "inliers": 8,
+        "matches": 9,
+        "table_inliers": 2,
+        "median_error_px": 0.12,
+        "max_error_px": 0.42,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.9998,
+        "roll_degrees": -0.007,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.99
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.892
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.931
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.995
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.951
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.94
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.941
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.931
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S04_IMG009": {
+      "relative_path": "data/raw/session_04/S04_IMG009.JPG",
+      "table_corners": [
+        [
+          294.45,
+          280.02
+        ],
+        [
+          842.12,
+          281.42
+        ],
+        [
+          923.02,
+          347.44
+        ],
+        [
+          211.45,
+          345.91
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            298,
+            281
+          ],
+          [
+            474,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG009.JPG",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.25,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.4,
+        "max_error_px": 3.98,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.9994,
+        "roll_degrees": 0.043,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.751
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.992
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.991
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.99
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.995
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.996
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.924
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.931
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.995
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.949
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.944
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.937
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.94
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S04_IMG010": {
+      "relative_path": "data/raw/session_04/S04_IMG010.jpeg",
+      "table_corners": [
+        [
+          294,
+          280
+        ],
+        [
+          842,
+          281
+        ],
+        [
+          923,
+          347
+        ],
+        [
+          211,
+          346
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_04/S04_IMG010.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 19.8,
+        "inliers": 14,
+        "matches": 14,
+        "table_inliers": 8,
+        "median_error_px": 0.02,
+        "max_error_px": 0.21,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0,
+        "roll_degrees": -0.002,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 1.0
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 1.0
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 1.0
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 1.0
+          },
+          {
+            "name": "window-rail",
+            "ncc": 1.0
+          },
+          {
+            "name": "window-trim",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 1.0
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 1.0
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG001": {
+      "relative_path": "data/raw/session_05/S05_IMG001.jpeg",
+      "table_corners": [
+        [
+          293.79,
+          280.02
+        ],
+        [
+          841.82,
+          280.93
+        ],
+        [
+          922.84,
+          346.92
+        ],
+        [
+          210.79,
+          346.04
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            217,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            662,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG001.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 14.101,
+        "inliers": 11,
+        "matches": 13,
+        "table_inliers": 5,
+        "median_error_px": 0.08,
+        "max_error_px": 0.66,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0001,
+        "roll_degrees": -0.01,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.992
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.996
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.992
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.986
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.951
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.963
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.987
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.969
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.972
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.963
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.975
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG002": {
+      "relative_path": "data/raw/session_05/S05_IMG002.jpeg",
+      "table_corners": [
+        [
+          294.09,
+          279.61
+        ],
+        [
+          842.28,
+          280.86
+        ],
+        [
+          923.28,
+          346.93
+        ],
+        [
+          211.03,
+          345.59
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            345
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            281
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            345
+          ]
+        ],
+        [
+          [
+            663,
+            281
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            917,
+            346
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG002.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.281,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.14,
+        "max_error_px": 1.78,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0003,
+        "roll_degrees": 0.027,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.959
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.975
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.989
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.949
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.989
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.959
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.93
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.951
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.961
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.876
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.98
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.903
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.977
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG003": {
+      "relative_path": "data/raw/session_05/S05_IMG003.jpeg",
+      "table_corners": [
+        [
+          295.22,
+          278.5
+        ],
+        [
+          843.44,
+          280.44
+        ],
+        [
+          924.36,
+          346.6
+        ],
+        [
+          212.07,
+          344.38
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            298,
+            279
+          ],
+          [
+            475,
+            280
+          ],
+          [
+            446,
+            344
+          ],
+          [
+            219,
+            344
+          ]
+        ],
+        [
+          [
+            480,
+            280
+          ],
+          [
+            658,
+            281
+          ],
+          [
+            683,
+            345
+          ],
+          [
+            453,
+            344
+          ]
+        ],
+        [
+          [
+            664,
+            281
+          ],
+          [
+            840,
+            281
+          ],
+          [
+            918,
+            346
+          ],
+          [
+            690,
+            345
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG003.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 13.94,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.42,
+        "max_error_px": 0.82,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0004,
+        "roll_degrees": 0.098,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.808
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.931
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.977
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.849
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.968
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.964
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.609
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.948
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.956
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.664
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.947
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.768
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.956
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG004": {
+      "relative_path": "data/raw/session_05/S05_IMG004.jpeg",
+      "table_corners": [
+        [
+          294.32,
+          280.37
+        ],
+        [
+          842.17,
+          281.45
+        ],
+        [
+          923.13,
+          347.44
+        ],
+        [
+          211.33,
+          346.33
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            298,
+            281
+          ],
+          [
+            474,
+            282
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            346
+          ]
+        ],
+        [
+          [
+            479,
+            282
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG004.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 13.186,
+        "inliers": 12,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 0.19,
+        "max_error_px": 0.43,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9997,
+        "roll_degrees": 0.008,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.954
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.963
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.755
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.931
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.935
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.667
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.965
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.957
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.722
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.924
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.886
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.903
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG005": {
+      "relative_path": "data/raw/session_05/S05_IMG005.jpeg",
+      "table_corners": [
+        [
+          294.16,
+          280.08
+        ],
+        [
+          842.15,
+          281.4
+        ],
+        [
+          923.11,
+          347.45
+        ],
+        [
+          211.12,
+          346.03
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG005.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.24,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.07,
+        "max_error_px": 0.47,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0,
+        "roll_degrees": 0.034,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.99
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.963
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.948
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.995
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.954
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.979
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.976
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.96
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.971
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.767
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.937
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.954
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.922
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG006": {
+      "relative_path": "data/raw/session_05/S05_IMG006.jpeg",
+      "table_corners": [
+        [
+          294.0,
+          280.28
+        ],
+        [
+          842.0,
+          281.32
+        ],
+        [
+          923.0,
+          347.33
+        ],
+        [
+          210.99,
+          346.27
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            282
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            282
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG006.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.689,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.09,
+        "max_error_px": 0.75,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 1.0,
+        "roll_degrees": 0.005,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.974
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.981
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.972
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.964
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.969
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.993
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.956
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.939
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.984
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.892
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.952
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.892
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.945
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG007": {
+      "relative_path": "data/raw/session_05/S05_IMG007.jpeg",
+      "table_corners": [
+        [
+          294.03,
+          279.97
+        ],
+        [
+          842.02,
+          281.44
+        ],
+        [
+          922.97,
+          347.51
+        ],
+        [
+          210.97,
+          345.89
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG007.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.428,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.12,
+        "max_error_px": 0.39,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0,
+        "roll_degrees": 0.049,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.996
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.961
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.933
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.991
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.944
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.986
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.983
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.952
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.975
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.959
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.923
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.929
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.907
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG008": {
+      "relative_path": "data/raw/session_05/S05_IMG008.jpeg",
+      "table_corners": [
+        [
+          294.23,
+          280.2
+        ],
+        [
+          842.19,
+          281.56
+        ],
+        [
+          923.14,
+          347.6
+        ],
+        [
+          211.19,
+          346.14
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            474,
+            282
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            282
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG008.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 15.893,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.11,
+        "max_error_px": 0.55,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9999,
+        "roll_degrees": 0.037,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.937
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.939
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.916
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.982
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.925
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.972
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.966
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.959
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.96
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.945
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.919
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.947
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.902
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG009": {
+      "relative_path": "data/raw/session_05/S05_IMG009.jpeg",
+      "table_corners": [
+        [
+          294.02,
+          279.35
+        ],
+        [
+          842.3,
+          280.62
+        ],
+        [
+          923.31,
+          346.7
+        ],
+        [
+          210.94,
+          345.34
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            280
+          ],
+          [
+            473,
+            281
+          ],
+          [
+            445,
+            345
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            281
+          ],
+          [
+            682,
+            345
+          ],
+          [
+            452,
+            345
+          ]
+        ],
+        [
+          [
+            663,
+            281
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            917,
+            346
+          ],
+          [
+            689,
+            345
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG009.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 14.68,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.27,
+        "max_error_px": 1.93,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0005,
+        "roll_degrees": 0.029,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.868
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.954
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.975
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.878
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.98
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.952
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.739
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.949
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.945
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.764
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.948
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.815
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.954
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S05_IMG010": {
+      "relative_path": "data/raw/session_05/S05_IMG010.jpeg",
+      "table_corners": [
+        [
+          294.2,
+          280.03
+        ],
+        [
+          842.22,
+          281.44
+        ],
+        [
+          923.17,
+          347.5
+        ],
+        [
+          211.14,
+          345.98
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            297,
+            281
+          ],
+          [
+            474,
+            281
+          ],
+          [
+            445,
+            346
+          ],
+          [
+            218,
+            345
+          ]
+        ],
+        [
+          [
+            479,
+            281
+          ],
+          [
+            657,
+            282
+          ],
+          [
+            682,
+            346
+          ],
+          [
+            452,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            282
+          ],
+          [
+            917,
+            347
+          ],
+          [
+            689,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_05/S05_IMG010.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 16.416,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.1,
+        "max_error_px": 0.55,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 1.0,
+        "roll_degrees": 0.042,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.991
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.955
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.948
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.996
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.953
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.971
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.914
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.96
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.963
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.974
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.934
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.968
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.93
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG001": {
+      "relative_path": "data/raw/session_06/S06_IMG001.jpeg",
+      "table_corners": [
+        [
+          296.19,
+          281.49
+        ],
+        [
+          842.38,
+          283.07
+        ],
+        [
+          923.05,
+          348.94
+        ],
+        [
+          213.39,
+          347.18
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            299,
+            282
+          ],
+          [
+            475,
+            283
+          ],
+          [
+            447,
+            347
+          ],
+          [
+            220,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            283
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            683,
+            348
+          ],
+          [
+            454,
+            347
+          ]
+        ],
+        [
+          [
+            664,
+            283
+          ],
+          [
+            839,
+            284
+          ],
+          [
+            916,
+            348
+          ],
+          [
+            690,
+            348
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG001.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 5.61,
+        "inliers": 6,
+        "matches": 9,
+        "table_inliers": 2,
+        "median_error_px": 0.36,
+        "max_error_px": 0.51,
+        "spread_px": [
+          736,
+          550
+        ],
+        "scale": 0.9967,
+        "roll_degrees": 0.062,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.952
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.905
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.934
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.866
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.749
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.857
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S06_IMG002": {
+      "relative_path": "data/raw/session_06/S06_IMG002.jpeg",
+      "table_corners": [
+        [
+          295.91,
+          281.25
+        ],
+        [
+          842.31,
+          282.74
+        ],
+        [
+          923.01,
+          348.62
+        ],
+        [
+          213.09,
+          346.99
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            299,
+            282
+          ],
+          [
+            475,
+            283
+          ],
+          [
+            446,
+            347
+          ],
+          [
+            220,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            283
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            683,
+            347
+          ],
+          [
+            453,
+            347
+          ]
+        ],
+        [
+          [
+            663,
+            283
+          ],
+          [
+            839,
+            284
+          ],
+          [
+            916,
+            348
+          ],
+          [
+            690,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG002.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 5.276,
+        "inliers": 6,
+        "matches": 9,
+        "table_inliers": 2,
+        "median_error_px": 0.32,
+        "max_error_px": 0.63,
+        "spread_px": [
+          736,
+          550
+        ],
+        "scale": 0.9971,
+        "roll_degrees": 0.051,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.813
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.871
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.91
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.911
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.712
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.9
+          }
+        ],
+        "issues": [
+          "too_few_inliers"
+        ]
+      }
+    },
+    "S06_IMG003": {
+      "relative_path": "data/raw/session_06/S06_IMG003.jpeg",
+      "table_corners": [
+        [
+          295.73,
+          281.22
+        ],
+        [
+          842.2,
+          282.59
+        ],
+        [
+          922.93,
+          348.47
+        ],
+        [
+          212.92,
+          346.98
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            299,
+            282
+          ],
+          [
+            475,
+            283
+          ],
+          [
+            446,
+            347
+          ],
+          [
+            220,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            283
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            683,
+            347
+          ],
+          [
+            453,
+            347
+          ]
+        ],
+        [
+          [
+            663,
+            283
+          ],
+          [
+            839,
+            284
+          ],
+          [
+            916,
+            348
+          ],
+          [
+            690,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG003.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 6.722,
+        "inliers": 7,
+        "matches": 9,
+        "table_inliers": 3,
+        "median_error_px": 0.35,
+        "max_error_px": 0.66,
+        "spread_px": [
+          736,
+          556
+        ],
+        "scale": 0.9972,
+        "roll_degrees": 0.04,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.824
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.919
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.925
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.9
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.904
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.739
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.904
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG004": {
+      "relative_path": "data/raw/session_06/S06_IMG004.jpeg",
+      "table_corners": [
+        [
+          295.72,
+          281.13
+        ],
+        [
+          842.15,
+          282.6
+        ],
+        [
+          922.86,
+          348.49
+        ],
+        [
+          212.9,
+          346.86
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            299,
+            282
+          ],
+          [
+            475,
+            283
+          ],
+          [
+            446,
+            347
+          ],
+          [
+            220,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            283
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            683,
+            347
+          ],
+          [
+            453,
+            347
+          ]
+        ],
+        [
+          [
+            663,
+            283
+          ],
+          [
+            839,
+            284
+          ],
+          [
+            916,
+            348
+          ],
+          [
+            690,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG004.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 10.597,
+        "inliers": 10,
+        "matches": 12,
+        "table_inliers": 6,
+        "median_error_px": 0.3,
+        "max_error_px": 0.79,
+        "spread_px": [
+          736,
+          556
+        ],
+        "scale": 0.9971,
+        "roll_degrees": 0.05,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.792
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.899
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.838
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.881
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.988
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.935
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.892
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.885
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.782
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.887
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG005": {
+      "relative_path": "data/raw/session_06/S06_IMG005.jpeg",
+      "table_corners": [
+        [
+          294.94,
+          280.45
+        ],
+        [
+          842.53,
+          281.75
+        ],
+        [
+          923.44,
+          347.75
+        ],
+        [
+          211.96,
+          346.35
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            298,
+            281
+          ],
+          [
+            474,
+            282
+          ],
+          [
+            446,
+            346
+          ],
+          [
+            219,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            282
+          ],
+          [
+            658,
+            282
+          ],
+          [
+            683,
+            346
+          ],
+          [
+            453,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            282
+          ],
+          [
+            839,
+            283
+          ],
+          [
+            917,
+            347
+          ],
+          [
+            690,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG005.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 8.647,
+        "inliers": 9,
+        "matches": 10,
+        "table_inliers": 4,
+        "median_error_px": 0.95,
+        "max_error_px": 5.29,
+        "spread_px": [
+          736,
+          568
+        ],
+        "scale": 0.9993,
+        "roll_degrees": 0.032,
+        "anchors": [
+          {
+            "name": "table-right-front",
+            "ncc": 0.857
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.913
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.988
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.886
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.94
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.884
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.839
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.848
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.862
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG006": {
+      "relative_path": "data/raw/session_06/S06_IMG006.jpeg",
+      "table_corners": [
+        [
+          295.39,
+          281.14
+        ],
+        [
+          842.14,
+          282.49
+        ],
+        [
+          922.92,
+          348.4
+        ],
+        [
+          212.54,
+          346.94
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            299,
+            282
+          ],
+          [
+            474,
+            283
+          ],
+          [
+            446,
+            347
+          ],
+          [
+            219,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            283
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            683,
+            347
+          ],
+          [
+            453,
+            347
+          ]
+        ],
+        [
+          [
+            663,
+            283
+          ],
+          [
+            839,
+            283
+          ],
+          [
+            916,
+            348
+          ],
+          [
+            690,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG006.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 8.918,
+        "inliers": 9,
+        "matches": 10,
+        "table_inliers": 3,
+        "median_error_px": 0.37,
+        "max_error_px": 0.57,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.9977,
+        "roll_degrees": 0.037,
+        "anchors": [
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.874
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.97
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.88
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.946
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.99
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.906
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.832
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.773
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.786
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG007": {
+      "relative_path": "data/raw/session_06/S06_IMG007.jpeg",
+      "table_corners": [
+        [
+          295.21,
+          280.73
+        ],
+        [
+          842.07,
+          282.11
+        ],
+        [
+          922.85,
+          348.03
+        ],
+        [
+          212.33,
+          346.54
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            298,
+            282
+          ],
+          [
+            474,
+            282
+          ],
+          [
+            446,
+            346
+          ],
+          [
+            219,
+            346
+          ]
+        ],
+        [
+          [
+            480,
+            282
+          ],
+          [
+            658,
+            283
+          ],
+          [
+            682,
+            347
+          ],
+          [
+            453,
+            346
+          ]
+        ],
+        [
+          [
+            663,
+            283
+          ],
+          [
+            839,
+            283
+          ],
+          [
+            916,
+            347
+          ],
+          [
+            689,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG007.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 10.325,
+        "inliers": 11,
+        "matches": 13,
+        "table_inliers": 5,
+        "median_error_px": 0.41,
+        "max_error_px": 0.83,
+        "spread_px": [
+          736,
+          686
+        ],
+        "scale": 0.9979,
+        "roll_degrees": 0.04,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.695
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.857
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.459
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.987
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.87
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.933
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.964
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.861
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.888
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.853
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.849
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG008": {
+      "relative_path": "data/raw/session_06/S06_IMG008.jpeg",
+      "table_corners": [
+        [
+          296.59,
+          280.33
+        ],
+        [
+          843.62,
+          282.69
+        ],
+        [
+          924.32,
+          348.78
+        ],
+        [
+          213.57,
+          346.01
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            300,
+            281
+          ],
+          [
+            476,
+            282
+          ],
+          [
+            447,
+            346
+          ],
+          [
+            220,
+            345
+          ]
+        ],
+        [
+          [
+            481,
+            282
+          ],
+          [
+            659,
+            283
+          ],
+          [
+            684,
+            347
+          ],
+          [
+            454,
+            346
+          ]
+        ],
+        [
+          [
+            665,
+            283
+          ],
+          [
+            840,
+            284
+          ],
+          [
+            918,
+            348
+          ],
+          [
+            691,
+            347
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG008.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 14.073,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.35,
+        "max_error_px": 1.09,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9983,
+        "roll_degrees": 0.143,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.916
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.894
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.967
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.936
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.744
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.975
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.819
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.952
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.979
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.718
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.881
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.727
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.882
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG009": {
+      "relative_path": "data/raw/session_06/S06_IMG009.jpeg",
+      "table_corners": [
+        [
+          297.67,
+          280.1
+        ],
+        [
+          844.51,
+          283.41
+        ],
+        [
+          925.06,
+          349.62
+        ],
+        [
+          214.56,
+          345.61
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            301,
+            281
+          ],
+          [
+            477,
+            282
+          ],
+          [
+            448,
+            346
+          ],
+          [
+            221,
+            345
+          ]
+        ],
+        [
+          [
+            482,
+            282
+          ],
+          [
+            660,
+            283
+          ],
+          [
+            685,
+            347
+          ],
+          [
+            455,
+            346
+          ]
+        ],
+        [
+          [
+            666,
+            283
+          ],
+          [
+            841,
+            284
+          ],
+          [
+            918,
+            349
+          ],
+          [
+            692,
+            348
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG009.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 11.74,
+        "inliers": 11,
+        "matches": 13,
+        "table_inliers": 5,
+        "median_error_px": 0.81,
+        "max_error_px": 1.27,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9979,
+        "roll_degrees": 0.243,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.973
+          },
+          {
+            "name": "table-divider-clip",
+            "ncc": 0.896
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.969
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.954
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.528
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.942
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.953
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.855
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.918
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.83
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.856
+          }
+        ],
+        "issues": []
+      }
+    },
+    "S06_IMG010": {
+      "relative_path": "data/raw/session_06/S06_IMG010.jpeg",
+      "table_corners": [
+        [
+          297.53,
+          279.66
+        ],
+        [
+          844.51,
+          280.95
+        ],
+        [
+          925.33,
+          346.87
+        ],
+        [
+          214.64,
+          345.5
+        ]
+      ],
+      "tabletop_polygons": [
+        [
+          [
+            301,
+            281
+          ],
+          [
+            477,
+            281
+          ],
+          [
+            448,
+            345
+          ],
+          [
+            221,
+            345
+          ]
+        ],
+        [
+          [
+            482,
+            281
+          ],
+          [
+            660,
+            281
+          ],
+          [
+            685,
+            346
+          ],
+          [
+            455,
+            345
+          ]
+        ],
+        [
+          [
+            665,
+            281
+          ],
+          [
+            841,
+            282
+          ],
+          [
+            919,
+            346
+          ],
+          [
+            692,
+            346
+          ]
+        ]
+      ],
+      "alignment": {
+        "relative_path": "session_06/S06_IMG010.jpeg",
+        "stored_dimensions": [
+          4032,
+          3024
+        ],
+        "exif_orientation": 1,
+        "reference": "S04_IMG010",
+        "score": 14.982,
+        "inliers": 13,
+        "matches": 13,
+        "table_inliers": 7,
+        "median_error_px": 0.46,
+        "max_error_px": 1.08,
+        "spread_px": [
+          764,
+          686
+        ],
+        "scale": 0.9982,
+        "roll_degrees": 0.031,
+        "anchors": [
+          {
+            "name": "table-left-rear",
+            "ncc": 0.945
+          },
+          {
+            "name": "table-right-rear",
+            "ncc": 0.923
+          },
+          {
+            "name": "table-right-front",
+            "ncc": 0.918
+          },
+          {
+            "name": "table-left-front",
+            "ncc": 0.947
+          },
+          {
+            "name": "table-right-apron",
+            "ncc": 0.937
+          },
+          {
+            "name": "divider-right-top",
+            "ncc": 0.951
+          },
+          {
+            "name": "divider-left-top",
+            "ncc": 0.93
+          },
+          {
+            "name": "window-rail",
+            "ncc": 0.911
+          },
+          {
+            "name": "window-trim",
+            "ncc": 0.938
+          },
+          {
+            "name": "floor-left-seam",
+            "ncc": 0.932
+          },
+          {
+            "name": "floor-right-seam",
+            "ncc": 0.897
+          },
+          {
+            "name": "floor-rear-seam",
+            "ncc": 0.756
+          },
+          {
+            "name": "floor-wall-seam",
+            "ncc": 0.856
+          }
+        ],
+        "issues": []
+      }
+    }
+  }
+}

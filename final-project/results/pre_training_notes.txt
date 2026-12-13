@@ -1,0 +1,7 @@
+Kept with approved geometry; strap from the tabletop backpack enters the chair-only crop; decided before model training.
+
+Native 224 × 224 review: two short strap tips enter at the top edge above the chair. The seat and backrest are clear and the strap does not appear attached to the chair. The label remains with_belongings / table_only and this sample remains in the primary training set.
+
+Spill-over review: inspected all 21 native chair-only crops for table-only with_belongings seats (14 training, 5 validation, 2 test). The flagged training row was the only clear intrusion. Labels, crops, geometry, and split membership are frozen.
+
+Sensitivity protocol: use a frozen ImageNet-pretrained MobileNetV2 with the same classification head and seeds 173, 344, and 899. The primary arm retains 120 training crops. The sensitivity arm uses 119 via the config exclusion. Both arms score the same 30 validation crops. Compare validation macro F1 using the absolute mean paired gap against the pooled within-condition sample standard deviation. This rule describes seed variability. The experiment uses only training and validation data.

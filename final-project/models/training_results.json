@@ -1,0 +1,205 @@
+{
+  "seed": 173,
+  "tensorflow_version": "2.21.0",
+  "classes": [
+    "available",
+    "occupied",
+    "with_belongings"
+  ],
+  "backbone": "MobileNetV2",
+  "backbone_weights": "imagenet",
+  "pooling": "avg",
+  "majority_label": "available",
+  "heads_sha256": "e7171a325b3e5770f656734e1cb3815b570e17336e641d9259c2fe00fcd79d0e",
+  "training_observations": 120,
+  "validation_observations": 30,
+  "approaches": {
+    "majority": {
+      "macro_f1": 0.15384615384615385,
+      "class_scores": {
+        "available": {
+          "f1": 0.46153846153846156,
+          "support": 9,
+          "predicted_count": 30,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.0,
+          "support": 8,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "with_belongings": {
+          "f1": 0.0,
+          "support": 13,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          0
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.3,
+      "false_availability": {
+        "count": 21,
+        "unavailable_support": 21,
+        "rate": 1.0
+      },
+      "available_count_mae": 2.1,
+      "photos": 10
+    },
+    "chair_only": {
+      "macro_f1": 0.8144049187527449,
+      "class_scores": {
+        "available": {
+          "f1": 0.782608695652174,
+          "support": 9,
+          "predicted_count": 14,
+          "precision": 0.6428571428571429,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.9333333333333333,
+          "support": 8,
+          "predicted_count": 7,
+          "precision": 1.0,
+          "recall": 0.875
+        },
+        "with_belongings": {
+          "f1": 0.7272727272727273,
+          "support": 13,
+          "predicted_count": 9,
+          "precision": 0.8888888888888888,
+          "recall": 0.6153846153846154
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1
+        ],
+        [
+          5,
+          0,
+          8
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.8,
+      "false_availability": {
+        "count": 5,
+        "unavailable_support": 21,
+        "rate": 0.23809523809523808
+      },
+      "available_count_mae": 0.5,
+      "photos": 10,
+      "epochs_run": 14
+    },
+    "chair_and_table": {
+      "macro_f1": 0.8084415584415584,
+      "class_scores": {
+        "available": {
+          "f1": 0.8181818181818182,
+          "support": 9,
+          "predicted_count": 13,
+          "precision": 0.6923076923076923,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.8571428571428571,
+          "support": 8,
+          "predicted_count": 6,
+          "precision": 1.0,
+          "recall": 0.75
+        },
+        "with_belongings": {
+          "f1": 0.75,
+          "support": 13,
+          "predicted_count": 11,
+          "precision": 0.8181818181818182,
+          "recall": 0.6923076923076923
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          2
+        ],
+        [
+          4,
+          0,
+          9
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.8,
+      "false_availability": {
+        "count": 4,
+        "unavailable_support": 21,
+        "rate": 0.19047619047619047
+      },
+      "available_count_mae": 0.4,
+      "photos": 10,
+      "epochs_run": 20
+    }
+  },
+  "settings": {
+    "backbone": "MobileNetV2",
+    "weights": "imagenet",
+    "backbone_frozen": true,
+    "augmentation": "none",
+    "batch_size": 16,
+    "epochs": 20,
+    "patience": 4,
+    "learning_rate": 0.001,
+    "selection_metric": "validation loss",
+    "ordered_batches": "Permute the same 120 training seats once at the fixed seed and use the identical order for both views."
+  },
+  "flagged_pair_in_full_training": true,
+  "test_evaluated": false
+}
