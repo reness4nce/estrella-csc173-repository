@@ -70,14 +70,7 @@ The preprocessing pipeline aligns each scene, masks regions outside the crop, ap
 - **Baseline B (Chair-only).** Uses the chair region.
 - **Approach C (Chair-and-table).** Uses the chair and its assigned tabletop. Both learned models use the same feature extractor and head architecture.
 
-```mermaid
-flowchart LR
-    A["Chair-only or chair-and-table crop"] --> B["Resize, pad, and normalize"]
-    B --> C["Frozen MobileNetV2"]
-    C --> D["Global average pooling"]
-    D --> E["Trainable 3-class softmax head"]
-    E --> F["Seat label and availability count"]
-```
+![SeatSense architecture from paired seat crops through preprocessing, frozen MobileNetV2, global average pooling, and a three-class head to seat labels and the available-seat count](images/seatsense-architecture.png)
 
 | Parameter | Value |
 |---|---|
@@ -346,6 +339,7 @@ final-project/
 │   └── pre_training_notes.txt           # Pre-training strap review and validation sensitivity protocol
 ├── images/
 │   ├── dataset_distribution.png         # Session-grouped dataset split and class distribution
+│   ├── seatsense-architecture.png      # SeatSense inference pipeline diagram
 │   └── validation_results.png           # Session 05 validation metrics and confusion matrices
 └── docs/
     ├── SeatSense-demo-preview.jpg       # Privacy-filtered study-region & demo preview (training example)
