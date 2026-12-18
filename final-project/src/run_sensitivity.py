@@ -2,14 +2,15 @@
 
 import argparse
 from collections import Counter
-import csv
 import json
 from math import sqrt
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from statistics import mean, variance
 
+from seat_manifest import MAIN_CONFIG, STAGE_FIELDS, load_protocol, read_manifest, validate_rows
 
-def read_inputs(config_path, labels_path, project_root):
+
+def read_inputs(config_path, labels_path, project_root, main_config=MAIN_CONFIG):
     config = json.loads(config_path.read_text(encoding="utf-8"))
     classes = tuple(config["classes"])
     seeds = config["seeds"]
@@ -21,27 +22,25 @@ def read_inputs(config_path, labels_path, project_root):
     if excluded != {"S02_IMG008_seat_2"}:
         raise ValueError("Only the approved training-only sensitivity exclusion is allowed")
 
-    with labels_path.open(encoding="utf-8-sig", newline="") as file:
-        selected = [row for row in csv.DictReader(file) if row["split"] in ("train", "validation")]
+    protocol = load_protocol(main_config)
+    if config["classes"] != protocol["classes"]:
+        raise ValueError("Sensitivity classes differ from the main protocol")
+    # The original sensitivity command also accepts a combined manifest.
+    fields = [key for key in STAGE_FIELDS if key != "chair_and_table_path"]
+    rows = read_manifest(labels_path, fields)
+    if any(row["split"] not in ("train", "validation", "test") for row in rows):
+        raise ValueError("Unexpected split in sensitivity manifest")
+    selected = [row for row in rows if row["split"] != "test"]
+    validate_rows(selected, protocol, config["expected_counts"], project_root, views=("chair_only",))
     samples = {row["sample_id"]: row for row in selected}
-    if len(samples) != len(selected):
-        raise ValueError("Duplicate sample identifier in the training or validation labels")
     training = sorted((row for row in selected if row["split"] == "train"), key=lambda row: row["sample_id"])
     validation = sorted((row for row in selected if row["split"] == "validation"), key=lambda row: row["sample_id"])
-    if len(training) != config["expected_counts"]["train"] or len(validation) != config["expected_counts"]["validation"]:
-        raise ValueError("The received training or validation count differs from the frozen protocol")
     for sample_id in excluded:
         if sample_id not in samples or samples[sample_id]["split"] != "train":
             raise ValueError("The sensitivity exclusion does not identify a training row")
         if samples[sample_id]["occupancy_label"] != "with_belongings":
             raise ValueError("The flagged training row no longer has its frozen occupancy label")
 
-    for row in selected:
-        identifier_path = PurePosixPath("data", "processed", "chair_only", f"{row['sample_id']}.jpg")
-        if row["occupancy_label"] not in classes or PurePosixPath(row["chair_only_path"]) != identifier_path:
-            raise ValueError(f"Unexpected class or crop path for {row['sample_id']}")
-        if not project_root.joinpath(*identifier_path.parts).is_file():
-            raise FileNotFoundError(str(identifier_path))
     return config, training, validation
 
 
@@ -172,9 +171,10 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/training_sensitivity.json"))
     parser.add_argument("--labels", type=Path, default=Path("data/labels.csv"))
     parser.add_argument("--output", type=Path, default=Path("results/sensitivity_results.json"))
+    parser.add_argument("--main-config", type=Path, default=MAIN_CONFIG, help="Session mapping for input checks")
     parser.add_argument("--check-inputs", action="store_true")
     args = parser.parse_args()
-    config, training, validation = read_inputs(args.config, args.labels, args.project_root)
+    config, training, validation = read_inputs(args.config, args.labels, args.project_root, args.main_config)
     if args.check_inputs:
         print(json.dumps({
             "training_count": len(training),

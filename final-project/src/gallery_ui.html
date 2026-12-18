@@ -1,0 +1,35 @@
+<main id="ss" aria-label="SeatSense private gallery">
+  <header>
+    <div class="ss-brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006956"/><path d="M12 19v-7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7M9 19h22v6H9zM13 25l-2 6m16-6 2 6" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="29" cy="10" r="4.5" fill="#bff4aa" stroke="#006956" stroke-width="2"/></svg>
+      <h1>SeatSense</h1><span class="ss-tag">Private gallery</span>
+    </div>
+    <button id="ss-lock" title="Hide photos and sign out (Esc)">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>Lock gallery
+    </button>
+  </header>
+  <nav id="ss-sessions" aria-label="Capture session"></nav>
+  <div class="ss-toolbar">
+    <div class="ss-tools">
+      <h2 id="ss-title"></h2><span id="ss-split"></span>
+    </div>
+    <div class="ss-tools">
+      <div class="ss-mode" role="group" aria-label="Scene view">
+        <button id="ss-compare" aria-pressed="true">Compare</button>
+        <button id="ss-scene" aria-pressed="false">Clear scene</button>
+      </div>
+      <button class="ss-dir" id="ss-prev" aria-label="Previous photo" title="Previous photo (left arrow)">&#8592;</button>
+      <button class="ss-dir" id="ss-next" aria-label="Next photo" title="Next photo (right arrow)">&#8594;</button>
+    </div>
+  </div>
+  <section id="ss-strip" aria-label="Photos in selected session"></section>
+  <div id="ss-status" role="status"></div>
+  <div id="ss-board"></div>
+  <div id="ss-truth"></div>
+  <details id="ss-inputs" hidden>
+    <summary>Show model inputs <span>6 saved crops · 224 × 224 px</span></summary>
+    <p>These are the exact JPEGs used for classification. The chair-and-table crops retain the original 14-pixel tabletop filter. The clearer photograph above is for display only.</p>
+    <div id="ss-crops"></div>
+  </details>
+  <div class="ss-foot"><span>Local only · 60 photos across 6 sessions</span><span>← → Browse photos &nbsp; · &nbsp; Esc Lock</span></div>
+</main>

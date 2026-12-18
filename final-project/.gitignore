@@ -1,0 +1,32 @@
+# Private participant data, crops, and raw captures
+/data/
+/artifacts/
+/docs/roi-review/
+/SeatSense_Data_Collection_Plan.csv
+
+# Private / unredacted experimental outputs and audits
+/results/final_evaluation.json
+/results/sensitivity_results.json
+/results/dataset_audit.json
+/results/training_results.json
+
+# Private notebooks, presentation decks, and recording assets
+/notebooks/02_EDA.ipynb
+/Presentation/
+/demo_video/
+*.pptx
+*.docx
+~$*
+
+# Internal development notes and machine-specific Windows launchers
+/HANDOFF.md
+/START_HERE.txt
+/*.cmd
+
+# Local Python environments and caches
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/

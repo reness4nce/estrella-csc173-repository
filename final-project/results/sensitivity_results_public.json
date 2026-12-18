@@ -1,0 +1,305 @@
+{
+  "dataset": "SeatSense",
+  "scope": "Pre-training chair-only sensitivity check. Training on Sessions 01-04 and validation on Session 05 only.",
+  "representation": "chair_only",
+  "tensorflow_version": "2.21.0",
+  "feature_extractor_weights": "imagenet",
+  "class_order": [
+    "available",
+    "occupied",
+    "with_belongings"
+  ],
+  "confusion_matrix_order": "Rows are true labels and columns are predictions, both in class_order.",
+  "protocol": {
+    "representation": "chair_only",
+    "classes": [
+      "available",
+      "occupied",
+      "with_belongings"
+    ],
+    "seeds": [
+      173,
+      344,
+      899
+    ],
+    "expected_counts": {
+      "train": 120,
+      "validation": 30
+    },
+    "conditions": {
+      "kept": "All training seats.",
+      "excluded": "One training crop with backpack strap tips omitted."
+    },
+    "training": {
+      "backbone": "MobileNetV2",
+      "weights": "imagenet",
+      "backbone_frozen": true,
+      "augmentation": "none",
+      "ordered_batches": "For each seed, permute the complete training set once and remove the flagged sample only from the excluded arm. Preserve the order of shared rows.",
+      "batch_size": 16,
+      "epochs": 20,
+      "patience": 4,
+      "learning_rate": 0.001,
+      "selection_metric": "validation loss"
+    },
+    "metric": "Validation macro F1 over the three fixed classes.",
+    "comparison_rule": "Treat the absolute mean paired difference as immaterial for this check if it is at most the pooled within-condition sample standard deviation across the matched seeds. This is a descriptive rule, not an equivalence test."
+  },
+  "validation_class_supports": {
+    "available": 9,
+    "occupied": 8,
+    "with_belongings": 13
+  },
+  "runs": [
+    {
+      "seed": 173,
+      "kept": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 120,
+        "epochs_run": 14
+      },
+      "excluded": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 119,
+        "epochs_run": 15
+      }
+    },
+    {
+      "seed": 344,
+      "kept": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 120,
+        "epochs_run": 16
+      },
+      "excluded": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 119,
+        "epochs_run": 16
+      }
+    },
+    {
+      "seed": 899,
+      "kept": {
+        "macro_f1": 0.7784679089026915,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.8571428571428571,
+            "support": 8,
+            "predicted_count": 6
+          },
+          "with_belongings": {
+            "f1": 0.6956521739130435,
+            "support": 13,
+            "predicted_count": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            2
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 120,
+        "epochs_run": 13
+      },
+      "excluded": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "training_observations": 119,
+        "epochs_run": 14
+      }
+    }
+  ],
+  "comparison": {
+    "kept_mean_macro_f1": 0.8024259154693938,
+    "excluded_mean_macro_f1": 0.8144049187527449,
+    "mean_paired_gap_kept_minus_excluded": -0.011979003283351145,
+    "pooled_within_condition_sample_sd": 0.014671222835667321,
+    "immaterial_under_prespecified_rule": true
+  }
+}

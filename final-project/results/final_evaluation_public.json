@@ -1,0 +1,635 @@
+{
+  "scope": "Frozen Session 06, single location and same capture day",
+  "seed": 173,
+  "heads_sha256": "e7171a325b3e5770f656734e1cb3815b570e17336e641d9259c2fe00fcd79d0e",
+  "class_order": [
+    "available",
+    "occupied",
+    "with_belongings"
+  ],
+  "tensorflow_version": "2.21.0",
+  "confusion_matrix_order": "Rows are true labels and columns are predictions, both in class_order.",
+  "full_test": {
+    "majority": {
+      "macro_f1": 0.14035087719298245,
+      "class_scores": {
+        "available": {
+          "f1": 0.42105263157894735,
+          "support": 8,
+          "predicted_count": 30,
+          "precision": 0.26666666666666666,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.0,
+          "support": 18,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "with_belongings": {
+          "f1": 0.0,
+          "support": 4,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.26666666666666666,
+      "false_availability": {
+        "count": 22,
+        "unavailable_support": 22,
+        "rate": 1.0
+      },
+      "available_count_mae": 2.2,
+      "photos": 10
+    },
+    "chair_only": {
+      "macro_f1": 0.7474747474747474,
+      "class_scores": {
+        "available": {
+          "f1": 0.8888888888888888,
+          "support": 8,
+          "predicted_count": 10,
+          "precision": 0.8,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.9090909090909091,
+          "support": 18,
+          "predicted_count": 15,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "with_belongings": {
+          "f1": 0.4444444444444444,
+          "support": 4,
+          "predicted_count": 5,
+          "precision": 0.4,
+          "recall": 0.5
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          3
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.8333333333333334,
+      "false_availability": {
+        "count": 2,
+        "unavailable_support": 22,
+        "rate": 0.09090909090909091
+      },
+      "available_count_mae": 0.2,
+      "photos": 10
+    },
+    "chair_and_table": {
+      "macro_f1": 0.8787878787878788,
+      "class_scores": {
+        "available": {
+          "f1": 1.0,
+          "support": 8,
+          "predicted_count": 8,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "occupied": {
+          "f1": 0.9090909090909091,
+          "support": 18,
+          "predicted_count": 15,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "with_belongings": {
+          "f1": 0.7272727272727273,
+          "support": 4,
+          "predicted_count": 7,
+          "precision": 0.5714285714285714,
+          "recall": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          3
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_classes": [
+        "available",
+        "occupied",
+        "with_belongings"
+      ],
+      "seats": 30,
+      "accuracy": 0.9,
+      "false_availability": {
+        "count": 0,
+        "unavailable_support": 22,
+        "rate": 0.0
+      },
+      "available_count_mae": 0,
+      "photos": 10
+    }
+  },
+  "table_only_test": {
+    "scope": "Prespecified subset of the full test. Items on the assigned tabletop only, including occupied seats.",
+    "counts": {
+      "occupied": 6,
+      "with_belongings": 2
+    },
+    "seats": 8,
+    "macro_f1_policy": "Average over classes with ground-truth support. Available has zero support.",
+    "approaches": {
+      "majority": {
+        "macro_f1": 0.0,
+        "class_scores": {
+          "available": {
+            "f1": null,
+            "support": 0,
+            "predicted_count": 8,
+            "precision": 0.0,
+            "recall": null
+          },
+          "occupied": {
+            "f1": 0.0,
+            "support": 6,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "with_belongings": {
+            "f1": 0.0,
+            "support": 2,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "macro_f1_classes": [
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 8,
+        "accuracy": 0.0,
+        "false_availability": {
+          "count": 8,
+          "unavailable_support": 8,
+          "rate": 1.0
+        }
+      },
+      "chair_only": {
+        "macro_f1": 0.5,
+        "class_scores": {
+          "available": {
+            "f1": null,
+            "support": 0,
+            "predicted_count": 2,
+            "precision": 0.0,
+            "recall": null
+          },
+          "occupied": {
+            "f1": 1.0,
+            "support": 6,
+            "predicted_count": 6,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "with_belongings": {
+            "f1": 0.0,
+            "support": 2,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "macro_f1_classes": [
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 8,
+        "accuracy": 0.75,
+        "false_availability": {
+          "count": 2,
+          "unavailable_support": 8,
+          "rate": 0.25
+        }
+      },
+      "chair_and_table": {
+        "macro_f1": 1.0,
+        "class_scores": {
+          "available": {
+            "f1": null,
+            "support": 0,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": null
+          },
+          "occupied": {
+            "f1": 1.0,
+            "support": 6,
+            "predicted_count": 6,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "with_belongings": {
+            "f1": 1.0,
+            "support": 2,
+            "predicted_count": 2,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "macro_f1_classes": [
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 8,
+        "accuracy": 1.0,
+        "false_availability": {
+          "count": 0,
+          "unavailable_support": 8,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "inference_time": {
+    "devices": [
+      "CPU"
+    ],
+    "scope": "Single crop preprocessing and forward pass after three warm-up calls. Crop decoding and disk IO excluded.",
+    "approaches": {
+      "chair_only": {
+        "median_ms": 251.72336549997,
+        "mean_ms": 273.2291573999949,
+        "observations": 30
+      },
+      "chair_and_table": {
+        "median_ms": 249.36716999997088,
+        "mean_ms": 284.6698953666608,
+        "observations": 30
+      }
+    }
+  },
+  "validation": {
+    "seats": 30,
+    "approaches": {
+      "majority": {
+        "macro_f1": 0.15384615384615385,
+        "class_scores": {
+          "available": {
+            "f1": 0.46153846153846156,
+            "support": 9,
+            "predicted_count": 30,
+            "precision": 0.3,
+            "recall": 1.0
+          },
+          "occupied": {
+            "f1": 0.0,
+            "support": 8,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "with_belongings": {
+            "f1": 0.0,
+            "support": 13,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0
+          ]
+        ],
+        "macro_f1_classes": [
+          "available",
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 30,
+        "accuracy": 0.3,
+        "false_availability": {
+          "count": 21,
+          "unavailable_support": 21,
+          "rate": 1.0
+        },
+        "available_count_mae": 2.1,
+        "photos": 10
+      },
+      "chair_only": {
+        "macro_f1": 0.8144049187527449,
+        "class_scores": {
+          "available": {
+            "f1": 0.782608695652174,
+            "support": 9,
+            "predicted_count": 14,
+            "precision": 0.6428571428571429,
+            "recall": 1.0
+          },
+          "occupied": {
+            "f1": 0.9333333333333333,
+            "support": 8,
+            "predicted_count": 7,
+            "precision": 1.0,
+            "recall": 0.875
+          },
+          "with_belongings": {
+            "f1": 0.7272727272727273,
+            "support": 13,
+            "predicted_count": 9,
+            "precision": 0.8888888888888888,
+            "recall": 0.6153846153846154
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "macro_f1_classes": [
+          "available",
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 30,
+        "accuracy": 0.8,
+        "false_availability": {
+          "count": 5,
+          "unavailable_support": 21,
+          "rate": 0.23809523809523808
+        },
+        "available_count_mae": 0.5,
+        "photos": 10,
+        "epochs_run": 14
+      },
+      "chair_and_table": {
+        "macro_f1": 0.8084415584415584,
+        "class_scores": {
+          "available": {
+            "f1": 0.8181818181818182,
+            "support": 9,
+            "predicted_count": 13,
+            "precision": 0.6923076923076923,
+            "recall": 1.0
+          },
+          "occupied": {
+            "f1": 0.8571428571428571,
+            "support": 8,
+            "predicted_count": 6,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "with_belongings": {
+            "f1": 0.75,
+            "support": 13,
+            "predicted_count": 11,
+            "precision": 0.8181818181818182,
+            "recall": 0.6923076923076923
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            2
+          ],
+          [
+            4,
+            0,
+            9
+          ]
+        ],
+        "macro_f1_classes": [
+          "available",
+          "occupied",
+          "with_belongings"
+        ],
+        "seats": 30,
+        "accuracy": 0.8,
+        "false_availability": {
+          "count": 4,
+          "unavailable_support": 21,
+          "rate": 0.19047619047619047
+        },
+        "available_count_mae": 0.4,
+        "photos": 10,
+        "epochs_run": 20
+      }
+    }
+  },
+  "post_hoc_analysis": {
+    "scope": "Supplementary aggregates calculated from saved Session 06 predictions after testing. The primary results are in full_test.",
+    "paired_correctness": {
+      "both_correct": 23,
+      "only_chair_only_correct": 2,
+      "only_chair_and_table_correct": 4,
+      "both_incorrect": 1
+    },
+    "sensitivity": {
+      "exclusion": "Unattended table-only belongings (true label with_belongings). Occupied seats retained.",
+      "excluded_seats": 2,
+      "approaches": {
+        "chair_only": {
+          "correct": 25,
+          "seats": 28,
+          "accuracy": 0.8928571428571429,
+          "macro_f1": 0.8268398268398268,
+          "macro_f1_classes": [
+            "available",
+            "occupied",
+            "with_belongings"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              3
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "false_availability": {
+            "count": 0,
+            "unavailable_support": 20,
+            "rate": 0.0
+          }
+        },
+        "chair_and_table": {
+          "correct": 25,
+          "seats": 28,
+          "accuracy": 0.8928571428571429,
+          "macro_f1": 0.8268398268398268,
+          "macro_f1_classes": [
+            "available",
+            "occupied",
+            "with_belongings"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              3
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "false_availability": {
+            "count": 0,
+            "unavailable_support": 20,
+            "rate": 0.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,44 +2,22 @@
 
 import argparse
 from collections import Counter, defaultdict
-import csv
 from hashlib import sha256
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
 
 from run_sensitivity import classification_scores
+from seat_manifest import TEST, TRAIN_VAL, VIEWS, load_protocol, read_manifest, validate_rows
 
-VIEWS = ("chair_only", "chair_and_table")
 MODELS = ("majority", *VIEWS)
 
 
-def read_rows(root, label_file, permitted):
-    with label_file.open(encoding="utf-8-sig", newline="") as handle:
-        rows = sorted(csv.DictReader(handle), key=lambda row: row["sample_id"])
-    if len({r["sample_id"] for r in rows}) != len(rows) or {r["split"] for r in rows} != set(permitted):
-        raise ValueError("Unexpected split or duplicate sample")
-    counts = Counter(r["split"] for r in rows)
-    if counts != permitted:
-        raise ValueError(f"Unexpected split counts: {counts}")
-    images = defaultdict(set)
-    for row in rows:
-        sample = row["sample_id"]
-        image = row["image_id"]
-        seat = row["seat_id"]
-        if seat not in ("1","2","3") or sample != f"{image}_seat_{seat}":
-            raise ValueError(f"Unexpected sample identity: {sample}")
-        if seat in images[image]:
-            raise ValueError(f"Duplicate seat in {image}")
-        images[image].add(seat)
-        for view in VIEWS:
-            expected = PurePosixPath("data","processed",view,f"{sample}.jpg")
-            if PurePosixPath(row[f"{view}_path"]) != expected or not root.joinpath(*expected.parts).is_file():
-                raise ValueError(f"Missing or mismatched {view} crop for {sample}")
-    if any(seats != {"1","2","3"} for seats in images.values()):
-        raise ValueError("Photo-level count evaluation needs all three seats")
-    return rows
+def read_rows(root, label_file, permitted, config=None):
+    rows = read_manifest(label_file)
+    validate_rows(rows, load_protocol() if config is None else config, permitted, root)
+    return sorted(rows, key=lambda row: row["sample_id"])
 
 
 def labels_for(rows, classes):
@@ -249,9 +227,9 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--checkpoint-dir",type=Path)
     args=parser.parse_args()
-    config=json.loads(args.config.read_text(encoding="utf-8"))
+    config = load_protocol(args.config)
     train_phase=args.phase.endswith("train")
-    rows=read_rows(args.root,args.root/"data"/"labels.csv",{"train":120,"validation":30} if train_phase else {"test":30})
+    rows = read_rows(args.root, args.root / "data" / "labels.csv", TRAIN_VAL if train_phase else TEST, config)
     if args.phase.startswith("check"):
         print(json.dumps({"checked":len(rows),"phase":args.phase,"split_counts":dict(Counter(r["split"] for r in rows))}))
         return

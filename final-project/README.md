@@ -10,7 +10,7 @@
 
 An empty chair at a university study table may still be unavailable when someone leaves a laptop or other belongings on its assigned tabletop. SeatSense estimates availability for three seats from a fixed-camera image at one MSU-IIT study table. The dataset contains 60 staged photos and 180 labeled seat instances collected in six sessions on one day. Each seat has a chair-only crop and a paired chair-and-table crop. Both models used a frozen ImageNet-pretrained MobileNetV2 backbone and a trained three-class head to predict available, occupied, or with belongings. The experiment held training settings constant across the two views and included a majority-class baseline.
 
-On the held-out session, adding the tabletop reduced false availability from 9.1% (2 of 22 unavailable seats) to 0% (0 of 22), increased macro F1 from 0.7475 to 0.8788, and reduced availability count error from 0.2 to 0.0 seats per photo. Both errors corrected by the wider crop involved unattended laptops. The project contributes a paired comparison of the two crop views, an analysis of seat-level errors, and a Gradio demo that displays both models’ predictions side by side. Evaluation covered one table, one camera position, and one capture day.
+On the held-out session, adding the tabletop reduced false availability from 9.1% (2 of 22 unavailable seats) to 0% (0 of 22), increased macro F1 from 0.7475 to 0.8788, and reduced availability count error from 0.2 to 0.0 seats per photo. Both false-availability errors involved unattended laptops. The project contributes a paired comparison of the two crop views, an analysis of seat-level errors, a Gradio comparison notebook, and a local authenticated gallery implementation for authorized datasets. Evaluation covered one table, one camera position, and one capture day.
 
 ## Table of Contents
 
@@ -38,11 +38,15 @@ Students looking for a place to study at MSU-IIT may find an empty chair whose a
 
 ![Annotated training example showing the three chairs and their assigned tabletop regions](docs/SeatSense-demo-preview.jpg)
 
-The [proposal](proposal.md) describes the original experiment. The [progress report](progress.md) records development through Session 05 validation.
+The [proposal](proposal.md) describes the original experiment. The [progress report](progress.md) records development through Session 05 validation. The [presentation link](presentation-link.md) tracks the final presentation recording.
 
 ## Related Work
 
-Sandler et al. [1] introduced MobileNetV2 as an efficient convolutional architecture for mobile vision. SeatSense uses the Keras implementation [3] with ImageNet weights [2] and trains a small head on the study-table data. The project tests whether the image region changes availability estimates when the backbone, labels, split, and training settings are held constant.
+Huy et al. [4] used capacitance and infrared sensors at shared tables to distinguish a clear seat, a seated person, and an empty chair with objects on its tabletop. The SeatU library project [5] evaluated both the three seat labels and the simpler question of whether a seat was free. In SeatSense, confusing a person with belongings changes the three-class label, but either prediction still tells a student the seat is unavailable.
+
+SeatSense tests whether including the assigned tabletop helps a camera-based classifier recognize these states. Both views use MobileNetV2 [1] with ImageNet weights [2] and the same Keras implementation [3]. Keeping the labels, split, and training settings fixed makes it possible to compare the two views on the same seats.
+
+Two parking occupancy studies illustrate how the evaluation setup affects what can be concluded. The PKLot study [6] kept images from the same day together to reduce the chance of the same parked car appearing in both training and testing. Amato et al. [7] classified individual parking spaces in CNRPark-EXT using images from nine camera viewpoints. SeatSense groups photos by session, but all six sessions share one day and one camera position. The held-out session therefore leaves performance on a different day or from a new angle untested.
 
 ## Methodology
 
@@ -60,7 +64,9 @@ The dataset contains 60 staged photos of the same three seats across six session
 - **Occupied.** A person is seated, with or without belongings.
 - **With belongings.** The chair is empty and belongings are visible on the chair, assigned tabletop, or both.
 
-The preprocessing pipeline aligns each scene, masks regions outside the crop, applies 14-pixel block averaging to the tabletop, and resizes and pads each crop to preserve aspect ratio. Training used the original paired crops with augmentation disabled.
+Because the camera and seats stay in place, each chair can be paired with a predefined tabletop region after alignment. The pipeline copies the masked chair view and adds only the assigned tabletop. Before resizing, it checks that the two views match outside that region. Both crops use the same boundaries and padding to preserve aspect ratio. Training used no augmentation.
+
+The same 14-pixel block averaging rule applies to every tabletop regardless of the seat label. This reduces visible detail without making the presence of the filter a clue to the class. It can also make a small item harder to distinguish from the table surface.
 
 ![SeatSense dataset distribution by split and seat label](images/dataset_distribution.png)
 
@@ -85,6 +91,8 @@ The preprocessing pipeline aligns each scene, masks regions outside the crop, ap
 | Early stopping | Validation loss, patience 4, restore best weights |
 | Main seed | 173 |
 | Augmentation | None |
+
+With 120 training seats, I kept MobileNetV2 frozen to limit the number of trainable weights and reduce the risk of overfitting [8]. Global average pooling produces 1,280 features per crop. Each head learns three weights per feature and one bias per class, for **3,843 trainable parameters** (`1,280 × 3 + 3`). The trade-off is that the backbone cannot adapt its features to small tabletop items.
 
 Both heads used the same deterministic batch order. The frozen checkpoints were evaluated on Session 06 after training settings were fixed.
 
@@ -127,7 +135,7 @@ Results below are recorded in [models/training_results.json](models/training_res
 
 #### Session 06 Held-Out Results
 
-Session 06 contains 30 seats across 10 photos. Eight are `available`, 18 are `occupied`, and four are `with_belongings`. The false availability denominator is the 22 occupied or belongings-held seats.
+Session 06 contains 30 seats across 10 photos. Eight are `available`, 18 are `occupied`, and four are `with_belongings`. The false availability denominator is the 22 occupied or belongings-held seats. Aggregate results are published in [results/final_evaluation_public.json](results/final_evaluation_public.json).
 
 | Approach | False availability (primary) | Available-count MAE (seats/photo) | Macro F1 | Accuracy |
 | --- | --- | --- | --- | --- |
@@ -165,36 +173,75 @@ Median CPU inference was **251.7 ms** for chair-only and **249.4 ms** for chair-
 
 The comparison cell in the [SeatSense notebook](notebooks/05_seatsense_demo.ipynb) uses the frozen classifiers and the same preprocessing as the evaluation. It shows each model’s annotated image, three seat labels, and estimated available-seat count side by side.
 
-1. Open the notebook in Colab and run **Load the verified SeatSense assets**.
-2. At the bottom, enable `ENABLE_COLAB_SHARE` and run **Compare both SeatSense views with Gradio**. Set a temporary password, open the generated link, and sign in as `seatsense`.
+1. Open the notebook in Colab (or a local Python 3.12 kernel) and run **Load the verified SeatSense assets**.
+2. At the bottom, enable `ENABLE_COLAB_SHARE` (in Colab) and run **Compare both SeatSense views with Gradio**. Set a temporary password, open the generated link, and sign in as `seatsense`.
 3. Choose **Use cleared example** or upload a JPEG or PNG taken from the configured camera position. The demo checks alignment before it produces seat labels.
 
 Both models predicted **1 of 3 seats available** on the cleared training example shown below.
 
 ![SeatSense Gradio results for the chair-only and chair-and-table models, with three seat labels and one available seat in each panel](docs/SeatSense-gradio-comparison.png)
 
+#### Local Private Gallery Implementation (`src/private_gallery.py`)
+
+This repository also includes the source code for the local authenticated Gradio gallery ([src/private_gallery.py](src/private_gallery.py) and `src/gallery_ui.{html,css,js}`) used for private offline review of the full 60-photo dataset and Session 06 playback. **Participant photographs, cropped images, and unredacted evaluation records are kept private and are not published in this repository.**
+
+Running the gallery requires an **authorized local copy** of the private dataset (`data/`), dataset audit (`results/dataset_audit.json`), and original evaluation record (`results/final_evaluation.json`), together with the gallery dependencies in [requirements-gallery.txt](requirements-gallery.txt):
+
+```bash
+python -m pip install -r requirements-gallery.txt
+python -B src/private_gallery.py
+# Or restrict the viewer to saved Session 06 predictions and hash-verified crops:
+python -B src/private_gallery.py --playback
+```
+
+By design, `src/private_gallery.py` binds only to `127.0.0.1` with public sharing and analytics disabled, requires a per-session password (`seatsense`), refuses to run in Colab or hosted Spaces runtimes, strips EXIF metadata, masks the surrounding room, and blocks live inference on Session 06 so held-out playback reads only frozen saved predictions. Synthetic unit tests in [tests/test_gallery.py](tests/test_gallery.py) verify these privacy and evaluation boundaries without requiring private photographs.
+
 ## Discussion
 
 ### Error Analysis
 
-- **Tabletop-only belongings.** Both false-availability errors from the chair-only model came from unoccupied seats with laptops on the assigned tabletop. The chair-and-table model classified both as `with_belongings`. Both models correctly labeled the six occupied seats that also had tabletop-only items. The comparison on unoccupied tabletop-only items is based on two examples.
-- **Occupied seats.** Each model correctly labeled 15 of 18 occupied seats. With the tabletop added, two occupied seats were recovered and two other occupied seats were newly classified as `with_belongings`. Both views made that error on one common seat. All of those predictions still counted the seat as unavailable.
-- **Available-seat count.** The chair-and-table model matched the actual available-seat count in all 10 photos. The chair-only model averaged 0.2 seats of absolute count error per photo.
+**Pre-training crop check.** Two strap tips from a backpack on the table appeared in one chair-only training crop. Across three matched seeds, mean Session 05 macro F1 for chair-only was 0.8024 with that crop and 0.8144 without it ([results/sensitivity_results_public.json](results/sensitivity_results_public.json)). The gap (0.0120) was smaller than the pooled standard deviation across seeds (0.0147), so the [prespecified rule](configs/training_sensitivity.json) supported keeping all 120 training seats. This descriptive check cannot establish equivalence.
+
+**Prespecified table-only subset.** The [pre-training notes](results/pre_training_notes_public.txt) called for a separate report on all eight seats with items only on the tabletop. Both models correctly labeled the six occupied seats. The other two chairs were empty, one with an open laptop on its assigned tabletop and one with a closed laptop. Chair-only labeled both `available`. Chair-and-table correctly labeled both `with_belongings`. With no true `available` seats, macro F1 for this subset averages only the two represented classes (0.5000 for chair-only and 1.0000 for chair-and-table).
+
+#### Post hoc analysis
+
+The saved Session 06 predictions show how often each model was right on the same seat.
+
+| Paired outcome | Seats |
+| --- | ---: |
+| Both correct | 23 |
+| Only chair-only correct | 2 |
+| Only chair-and-table correct | 4 |
+| Both incorrect | 1 |
+
+Each model mislabeled three occupied seats as `with_belongings`, but only one error was shared. The wider view corrected two occupied-seat errors and introduced two others. These mistakes still counted the seats as unavailable. The two laptops accounted for the net gain of two correct predictions and the drop in false availability from 2/22 to 0/22.
+
+**Sensitivity check.** After reviewing the test results, I excluded only the two unattended laptop cases in memory and rescored the saved predictions. The original 30-seat evaluation remains primary.
+
+| Model | Correct | Accuracy | Three-class macro F1 | False available / unavailable |
+| --- | ---: | ---: | ---: | ---: |
+| Chair-only | 25/28 | 89.3% | 0.8268 | 0/20 |
+| Chair-and-table | 25/28 | 89.3% | 0.8268 | 0/20 |
+
+**Validation versus test.** Session 05 had 9 available, 8 occupied and 13 belongings-held seats, compared with 8, 18 and 4 in Session 06. Both models got 24/30 right on validation. Chair-only’s higher occupied F1 (0.9333 vs. 0.8571) narrowly outweighed its lower F1 on the other two classes, giving it a small macro F1 lead (0.8144 vs. 0.8084). On test, occupied F1 tied at 0.9091. The two laptops made up half of the belongings class, so missing both lowered chair-only’s belongings recall to 2/4 and also reduced its precision for `available`. The different mix of examples may help explain the reversal, but two small sessions cannot establish its cause.
 
 ### Limitations
 
-The six sessions came from one staged capture day at one study table. Seats in the same photo share lighting and camera geometry, and people or belongings can recur across sessions. The two unoccupied tabletop-only cases provide limited evidence about other types of belongings. Small items and objects near seat boundaries can still be ambiguous. The demo checks alignment before inference because the crop geometry depends on the configured table and camera position.
+With 30 test seats, changing one prediction from wrong to right shifts accuracy by about 3.33 percentage points. The three seats in each photo share lighting and camera geometry, so they are not fully independent. All six sessions used one table on one day, and people or belongings could recur. The two unattended laptops provide little evidence about smaller items or objects near seat boundaries. The saved crops depend on the configured camera position.
 
 ## Ethical Considerations
 
-- **Privacy.** The previews mask the scene outside the configured study regions and reduce tabletop detail through block averaging. Crops omit EXIF metadata. Raw photos, the full crop dataset, and private run artifacts are stored privately. The public demo uses the cleared example.
+- **Consent.** Volunteers consented to having their photos taken for this project. The 60-photo dataset and full gallery remain private. Before projecting, recording, or sharing any dataset image, permission for that specific audience is confirmed and images are checked for readable screens, documents, or identifying details.
+- **Privacy.** Previews and crops mask the surrounding scene, apply 14-pixel block averaging to obscure tabletop details, and omit EXIF metadata. Raw photos, the full crop dataset, unredacted evaluation records, dataset audits, and recording-only Session 06 crops are kept off GitHub. The public repository publishes only aggregate metrics, source code, and the cleared training example demo.
 - **Representativeness.** The staged dataset represents one table and limited variation in people, belongings, and lighting. Accuracy at other locations or on a different capture day remains unmeasured.
-- **Responsible use.** SeatSense estimates visible availability for study spaces. Individual tracking would repurpose the images for surveillance. Any use beyond the prototype would require authorization for the location and image use.
-- **AI-use disclosure.** ChatGPT and coding assistants helped brainstorm the proposal, review documentation and reported metrics, organize charts and report sections, and implement and smoke-test the Gradio comparison cell. The student carried out the data collection, labeling, and original model experiments.
+- **Consequences of errors.** A false `available` prediction could send a student to a seat already in use. If the system marks a free seat as unavailable, a student might pass it up. Students should check the space in person. A `with_belongings` label does not give anyone permission to move another person’s property.
+- **Responsible use.** SeatSense estimates visible availability at the time of the photo. It cannot determine who owns an item or how long a seat has been unattended. Tracking individuals would turn the system into a surveillance tool. Any use beyond the prototype would require authorization for the location and image use.
+- **AI-use disclosure.** I collected and labeled the data, ran the original model experiments, and guided the analysis. ChatGPT and coding assistants helped me brainstorm the proposal, review related work, write documentation, and prepare public summaries. They also helped organize the dataset preparation steps, implement input checks and regression tests, and build the Gradio comparison and private gallery. They helped me verify metrics and analyze paired errors using saved predictions. This included the post hoc check of how the scores changed when I left out the two unattended laptop cases.
 
 ## Conclusion
 
-Adding the assigned tabletop improved held-out availability estimates at the configured table. The chair-and-table model reached the macro F1 target and matched the available-seat count in all 10 Session 06 photos. A separate-day evaluation with varied lighting and more tabletop-only items would test whether those results hold under changed conditions. Additional tables and camera setups would help measure how much the current estimates depend on the original geometry.
+On Session 06, the chair-and-table model met the macro F1 target and matched the available-seat count in all 10 photos. Its advantage in detecting unavailable seats came from the two unattended laptops. Both models correctly identified 15 of 18 occupied seats. Testing more tabletop items on separate days and at different tables and camera angles would show how well this result holds beyond the original setup.
 
 ## Installation
 
@@ -228,23 +275,72 @@ pip install -r requirements.txt
 - `numpy` — deterministic batch ordering and `.npz` checkpoint storage
 - `Pillow` — EXIF orientation, ROI masking, tabletop block averaging, and crop generation
 
-*Note: Running training or sensitivity fits requires access to the public ImageNet `MobileNetV2` weights cached or downloaded by `tf.keras` on first use. Input validation checks (`check-train`, `--check-inputs`) run without importing TensorFlow.*
+To install the optional Gradio dependency for `src/private_gallery.py` (with an authorized local dataset), run `pip install -r requirements-gallery.txt`.
+
+*Note: Running training or sensitivity fits requires access to the public ImageNet `MobileNetV2` weights cached or downloaded by `tf.keras` on first use. Input validation checks (`check-train`, `check-test`, `--check-inputs`) run without importing TensorFlow.*
 
 The trained heads are in [models/seatsense_heads.npz](models/seatsense_heads.npz). Keras loads the ImageNet backbone from its cache or downloads it on first use.
 
+### Check the saved results without photos
+
+The [public evaluation record](results/final_evaluation_public.json) separates the primary 30-seat test (`full_test`), the eight prespecified table-only seats (`table_only_test`), and the supplementary comparisons (`post_hoc_analysis`). It also includes Session 05 validation scores and CPU timing. The [pre-training notes](results/pre_training_notes_public.txt) describe the backpack strap check and the planned test analysis. The [three-seed sensitivity results](results/sensitivity_results_public.json) report the strap check on validation data.
+
+Run this Python example from `final-project/` to verify the saved model file and recalculate the full-test scores. Matrix rows are true labels and columns are predictions, both in the order `available`, `occupied`, `with_belongings`. The first column below the diagonal counts unavailable seats predicted as available.
+
+```python
+import hashlib, json
+from pathlib import Path
+
+report = json.loads(Path("results/final_evaluation_public.json").read_text(encoding="utf-8"))
+weights = Path("models/seatsense_heads.npz").read_bytes()
+assert hashlib.sha256(weights).hexdigest() == report["heads_sha256"]
+
+for model, scores in report["full_test"].items():
+    cm = scores["confusion_matrix"]
+    total = sum(map(sum, cm))
+    correct = sum(row[i] for i, row in enumerate(cm))
+    f1 = []
+    for i, row in enumerate(cm):
+        predicted = sum(r[i] for r in cm)
+        f1.append(2 * row[i] / (sum(row) + predicted))
+    false_available = sum(row[0] for row in cm[1:])
+    unavailable = sum(map(sum, cm[1:]))
+    print(model, f"{correct}/{total} correct, macro F1 {sum(f1)/len(f1):.4f}, "
+                 f"{false_available}/{unavailable} false available")
+```
+
+The public files contain aggregate counts. Checking individual predictions or rerunning inference requires the private records or authorized images.
+
+### Run the automated tests without photos
+
+From `final-project/`, run:
+
+```bash
+python -B -m unittest discover -s tests -v
+```
+
+- `tests/test_manifests.py` tests the split, label, crop-path, and stage round-trip validators using synthetic data and the Python standard library only.
+- `tests/test_gallery.py` tests gallery privacy masking, EXIF removal, and test-split inference boundaries using synthetic images (requires `Pillow` from `requirements.txt`).
+- `tests/test_playback.py` checks private Session 06 playback consistency and automatically skips when the private dataset and unredacted evaluation files are absent.
+
 ### Reproduce the Experiments
 
-> **Private dataset requirements:** Running the sensitivity check or main training/validation pipeline requires an **authorized local copy of the private SeatSense train/validation bundle** (`120` training seats across Sessions 01–04 and `30` validation seats from Session 05, formatted with `data/labels.csv` and paired `224×224` JPEGs under `data/processed/chair_only/` and `data/processed/chair_and_table/`). Rebuilding crops from scratch with `src/prepare_dataset.py` requires the **authorized raw photos (`data/raw/`) and verified photo-level CSV (`data/collection_verified.csv`)**.
+Use the project scripts with two separate private dataset roots. Each root contains `data/labels.csv` and the matching JPEGs under `data/processed/chair_only/` and `data/processed/chair_and_table/`. If you have the original authorized stage archives, extract each into its own private directory and use the directory containing `data/` as its root. To build both roots from the combined crop bundle, follow step 4 first.
 
-Run all commands from the `final-project/` directory and always point `--output` / `--bundle` to a **new, unused scratch directory** so frozen artifacts under `models/` and `results/` stay intact.
+| Root used below | Sessions | Seats | Paired crop files |
+| --- | --- | ---: | ---: |
+| `train-validation/` | 01–04 training and 05 validation | 120 + 30 | 300 |
+| `test/` | 06 held out | 30 | 60 |
+
+Run these commands from `final-project/`. Replace the example paths with authorized private locations. Use fresh output directories for staging, training, and evaluation. Both `check-*` commands accept `--output` for CLI compatibility and write no files.
 
 #### 1. Verify the train/validation input bundle (`check-train`)
 
-`src/run_main_experiment.py` (CLI entry point `main()`, line 244) enforces a stage-scoped dataset root containing **only** the `train` and `validation` splits (`120` training seats and `30` validation seats, with all 3 seats per photo and both crop views present):
+Both checks validate the configured split for every image, all three seat IDs per photo, the occupancy and belongings labels, and the paths and presence of both crops. The original stage manifests omit `session_id`, so the checks derive it from `image_id` and check it against `session_id` whenever that column is present. For example, changing a Session 05 row’s split to `test` fails even when the row count is correct.
 
 ```bash
 python src/run_main_experiment.py check-train \
-  --root /path/to/authorized-train-val-dataset \
+  --root /path/to/scratch/stages/train-validation \
   --config configs/training_main.json \
   --output /path/to/unused-check-dir
 ```
@@ -260,7 +356,7 @@ Trains both `chair_only` and `chair_and_table` classification heads on the `120`
 
 ```bash
 python src/run_main_experiment.py train \
-  --root /path/to/authorized-train-val-dataset \
+  --root /path/to/scratch/stages/train-validation \
   --config configs/training_main.json \
   --output /path/to/scratch/train-replay
 ```
@@ -272,22 +368,22 @@ Runs the validation-only 3-seed check (`seeds = 173, 344, 899`) comparing keepin
 ```bash
 # Lightweight input verification (no TensorFlow import)
 python src/run_sensitivity.py \
-  --project-root /path/to/authorized-train-val-dataset \
+  --project-root /path/to/scratch/stages/train-validation \
   --config configs/training_sensitivity.json \
-  --labels /path/to/authorized-train-val-dataset/data/labels.csv \
+  --labels /path/to/scratch/stages/train-validation/data/labels.csv \
   --check-inputs
 
 # Full 3-seed validation sensitivity run
 python src/run_sensitivity.py \
-  --project-root /path/to/authorized-train-val-dataset \
+  --project-root /path/to/scratch/stages/train-validation \
   --config configs/training_sensitivity.json \
-  --labels /path/to/authorized-train-val-dataset/data/labels.csv \
+  --labels /path/to/scratch/stages/train-validation/data/labels.csv \
   --output /path/to/scratch/sensitivity-replay.json
 ```
 
-#### 4. Rebuild paired crops from authorized raw photos (`prepare_dataset.py`)
+#### 4. Prepare separate dataset roots from the combined bundle
 
-If starting from an authorized copy of the raw study-table photos (`data/raw/`) and verified photo-level CSV:
+If you already have the combined bundle, skip the first command. Otherwise, rebuild it from authorized raw photos and the verified photo-level CSV.
 
 ```bash
 python src/prepare_dataset.py \
@@ -297,18 +393,32 @@ python src/prepare_dataset.py \
   --bundle /path/to/scratch/prepared-dataset
 ```
 
+The combined bundle contains all 180 seats. Use the original, authorized Session 06 `data/labels.csv` as the source of the `brown_booklet` flags. The crop builder does not record these flags. If the test manifest is unavailable, the combined CSV alone cannot reproduce the frozen test stage.
+
+```bash
+python src/prepare_stages.py \
+  --prepared /path/to/scratch/prepared-dataset \
+  --test-labels /path/to/authorized-session-06-stage/data/labels.csv \
+  --config configs/training_main.json \
+  --output /path/to/scratch/stages
+```
+
+The command validates the combined manifest, matches the reference rows by `sample_id`, and checks the shared fields before copying any crops. It writes only the stage columns and the corresponding JPEGs into `stages/train-validation/` and `stages/test/`. Keep both directories private. Run `check-train` and `check-test` on the respective roots before use.
+
 #### 5. Reproduce the frozen Session 06 test
 
-Use the authorized Session 06 stage with its original labels and paired crops. The `test` command loads the saved heads from `models/` and writes evaluation output to a new scratch directory.
+The test manifest must include `belongings_location` and a binary `brown_booklet` value (`0` or `1`) on every row. The frozen inventory has six occupied and two unattended table-only seats. Three of those occupied seats have the booklet flag. The check verifies these counts and flag placement without loading a model. It cannot authenticate the underlying annotations or the image contents.
+
+For input verification, run only the first command. The optional `test` command performs inference with the saved heads and requires a new output directory.
 
 ```bash
 python src/run_main_experiment.py check-test \
-  --root /path/to/authorized-session-06-stage \
+  --root /path/to/scratch/stages/test \
   --config configs/training_main.json \
   --output /path/to/unused-check-dir
 
 python src/run_main_experiment.py test \
-  --root /path/to/authorized-session-06-stage \
+  --root /path/to/scratch/stages/test \
   --config configs/training_main.json \
   --checkpoint-dir models \
   --output /path/to/scratch/session-06-replay
@@ -318,14 +428,25 @@ python src/run_main_experiment.py test \
 
 ```text
 final-project/
+├── .gitignore                           # Excludes private data, recordings, local launchers, and caches
 ├── proposal.md                          # Project proposal and research design
 ├── progress.md                          # Validation-stage progress report & experiment log
-├── README.md                            # Final report and reproduction commands
+├── README.md                            # Final report, public verification, and reproduction commands
+├── presentation-link.md                 # Final presentation recording link
 ├── requirements.txt                     # Shared CLI script dependencies
+├── requirements-gallery.txt             # Optional Gradio dependencies for local private gallery
 ├── src/
 │   ├── prepare_dataset.py               # Alignment, privacy filtering, and paired 224×224 crop builder
+│   ├── seat_manifest.py                 # Shared session, label, crop path, and metadata checks
+│   ├── prepare_stages.py                # Create separate private train/validation and test roots
 │   ├── run_sensitivity.py               # 3-seed validation-only sensitivity check (chair_only)
-│   └── run_main_experiment.py           # Main train/validation (and frozen test) CLI entry point
+│   ├── run_main_experiment.py           # Main train/validation (and frozen test) CLI entry point
+│   ├── private_gallery.py               # Authenticated local viewer (requires authorized local data)
+│   └── gallery_ui.{html,css,js}         # Gallery controls, comparison panels, and input previews
+├── tests/
+│   ├── test_gallery.py                  # Synthetic gallery privacy and prediction boundary tests
+│   ├── test_manifests.py                # Synthetic input checks and stage round-trip tests
+│   └── test_playback.py                 # Session 06 playback consistency checks (private data only)
 ├── configs/
 │   ├── roi_config.json                  # 1120×840 canvas, chair polygons, and per-photo tabletop alignment
 │   ├── training_sensitivity.json        # Matched seeds (173, 344, 899) and sensitivity exclusion
@@ -334,16 +455,19 @@ final-project/
 │   ├── seatsense_heads.npz              # Trained 3-class softmax head weights (chair_only & chair_and_table)
 │   └── training_results.json            # Session 05 validation metrics & checkpoint fingerprint (test_evaluated: false)
 ├── notebooks/
-│   └── 05_seatsense_demo.ipynb         # Colab inference and Gradio comparison
+│   └── 05_seatsense_demo.ipynb          # Colab inference and Gradio comparison (cleared training example)
 ├── results/
-│   └── pre_training_notes.txt           # Pre-training strap review and validation sensitivity protocol
+│   ├── pre_training_notes.txt           # Validation-stage strap review and sensitivity protocol
+│   ├── pre_training_notes_public.txt    # Public crop review, sensitivity check, and test protocol summary
+│   ├── sensitivity_results_public.json  # Three paired validation runs with and without the flagged crop
+│   └── final_evaluation_public.json     # Frozen test, table-only subset, timing, and post hoc summaries
 ├── images/
 │   ├── dataset_distribution.png         # Session-grouped dataset split and class distribution
-│   ├── seatsense-architecture.png      # SeatSense inference pipeline diagram
+│   ├── seatsense-architecture.png       # SeatSense inference pipeline diagram
 │   └── validation_results.png           # Session 05 validation metrics and confusion matrices
 └── docs/
     ├── SeatSense-demo-preview.jpg       # Privacy-filtered study-region & demo preview (training example)
-    └── SeatSense-gradio-comparison.png # Side-by-side Gradio results on the cleared example
+    └── SeatSense-gradio-comparison.png  # Side-by-side Gradio results on the cleared example
 ```
 
 ## References
@@ -351,3 +475,8 @@ final-project/
 1. Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks.* CVPR. [Paper](https://arxiv.org/abs/1801.04381)
 2. Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., & Fei-Fei, L. (2009). *ImageNet: A Large-Scale Hierarchical Image Database.* CVPR. [Paper](https://doi.org/10.1109/CVPR.2009.5206848)
 3. TensorFlow. *tf.keras.applications.MobileNetV2.* [Keras API documentation](https://www.tensorflow.org/api_docs/python/tf/keras/applications/MobileNetV2)
+4. Huy, N. H. H., Gulati, N., Lee, Y., & Balan, R. K. (2015). *Real-time detection of seat occupancy and hogging.* IoT-App, 29–34. [Paper](https://doi.org/10.1145/2820975.2820981)
+5. Lin, H., Shao, H., Lou, J., & Huang, J. (2021). *SeatU: Sensing System for Real-time Library Seat Availability Detection.* ECE 445 senior design report. [Report](https://courses.grainger.illinois.edu/ece445zjui/getfile.asp?id=19454)
+6. de Almeida, P. R. L., Oliveira, L. S., Britto Jr., A. S., Silva Jr., E. J., & Koerich, A. L. (2015). *PKLot – A robust dataset for parking lot classification.* Expert Systems with Applications, 42(11), 4937–4949. [Paper](https://doi.org/10.1016/j.eswa.2015.02.009)
+7. Amato, G., Carrara, F., Falchi, F., Gennaro, C., Meghini, C., & Vairo, C. (2017). *Deep learning for decentralized parking lot occupancy detection.* Expert Systems with Applications, 72, 327–334. [Paper](https://doi.org/10.1016/j.eswa.2016.10.055)
+8. Chollet, F. *Transfer learning & fine-tuning.* Keras developer guides. [Guide](https://keras.io/guides/transfer_learning/)
