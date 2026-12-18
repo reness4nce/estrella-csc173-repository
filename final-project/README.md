@@ -38,7 +38,7 @@ Students looking for a place to study at MSU-IIT may find an empty chair whose a
 
 ![Annotated training example showing the three chairs and their assigned tabletop regions](docs/SeatSense-demo-preview.jpg)
 
-The [proposal](proposal.md) describes the original experiment. The [progress report](progress.md) records development through Session 05 validation. The [presentation link](presentation-link.md) tracks the final presentation recording.
+The [proposal](proposal.md) describes the original experiment. The [progress report](progress.md) records development through Session 05 validation. Watch the [presentation](https://youtu.be/F59llCDzW-U) or the [live demo](https://docs.google.com/videos/d/1rl7nqD6atDwlt-GV3BGWM6zspHLR-clpJNc1zCEFc2M/play?usp=sharing). The [presentation page](presentation-link.md) also links to the slides.
 
 ## Related Work
 
@@ -169,21 +169,29 @@ Median CPU inference was **251.7 ms** for chair-only and **249.4 ms** for chair-
 
 ### Demo
 
-#### Gradio Demo in Colab
+#### Gradio comparison
 
-The comparison cell in the [SeatSense notebook](notebooks/05_seatsense_demo.ipynb) uses the frozen classifiers and the same preprocessing as the evaluation. It shows each model’s annotated image, three seat labels, and estimated available-seat count side by side.
+Open the [SeatSense notebook](notebooks/05_seatsense_demo.ipynb) to explore two views of the same three seats.
 
-1. Open the notebook in Colab (or a local Python 3.12 kernel) and run **Load the verified SeatSense assets**.
-2. At the bottom, enable `ENABLE_COLAB_SHARE` (in Colab) and run **Compare both SeatSense views with Gradio**. Set a temporary password, open the generated link, and sign in as `seatsense`.
-3. Choose **Use cleared example** or upload a JPEG or PNG taken from the configured camera position. The demo checks alignment before it produces seat labels.
+**Held-Out Test Examples** opens on **Photo 05** with a masked crop of the right seat and its pixelated tabletop. Select **01–10** to compare the annotations with both models’ saved Session 06 predictions. The other nine examples show labels only. Switching examples runs no inference. The original test records contain no confidence scores.
 
-Both models predicted **1 of 3 seats available** on the cleared training example shown below.
+![Photo 05 in Gradio. Seat 3 has an empty chair and a laptop on the pixelated tabletop. The chair-only model reports one available seat and the chair-and-table model reports zero.](docs/SeatSense-gradio-comparison.png)
 
-![SeatSense Gradio results for the chair-only and chair-and-table models, with three seat labels and one available seat in each panel](docs/SeatSense-gradio-comparison.png)
+In **Photo 05**, all three seats were in use. The chair at seat 3 was empty, but a laptop was on the table. The chair-only model marked the seat available. The chair-and-table model correctly reported **With belongings**. Blue rows show where the models disagree. **False available** marks an unavailable seat predicted free. **Label mismatch** marks any other incorrect prediction. Try **Photo 10** to see how both models can agree and still get a seat wrong.
+
+**Upload Your Own Photo** checks alignment and runs both frozen models on a new JPEG or PNG. Use a 4:3 landscape photo of the same table from the original camera position, at least 560 × 420 pixels and up to 30 MB. Each panel shows a filtered preview, seat labels, confidence scores and an available-seat count. Expand **Show model inputs** to inspect the labeled crops. **Clear** removes the displayed results. Uploads do not change the saved evaluation.
+
+**Run the demo**
+
+1. For local use, install `requirements-gallery.txt` in a Python 3.12 notebook environment. Run **Verify saved Session 06 labels** and **Build the two-tab SeatSense demo**.
+2. Run **Open the password-protected Gradio demo**. Leave sharing off locally. In Colab, enable `ENABLE_COLAB_SHARE` only if you need a temporary link. Choose a temporary password and sign in as `seatsense`. Keep the password and link private.
+3. When finished, set `STOP_DEMO` to true and run the last cell.
+
+Only upload photos you have permission to process. The original goes to the Python runtime. Use a local runtime for private images. Colab processes uploads remotely. Keep Session 06 photos and edited copies out of the upload tab.
 
 #### Local Private Gallery Implementation (`src/private_gallery.py`)
 
-This repository also includes the source code for the local authenticated Gradio gallery ([src/private_gallery.py](src/private_gallery.py) and `src/gallery_ui.{html,css,js}`) used for private offline review of the full 60-photo dataset and Session 06 playback. **Participant photographs, cropped images, and unredacted evaluation records are kept private and are not published in this repository.**
+This repository also includes the source code for the local authenticated Gradio gallery ([src/private_gallery.py](src/private_gallery.py) and `src/gallery_ui.{html,css,js}`) used for private offline review of the full 60-photo dataset and Session 06 playback. **The full gallery, raw photographs, full crop dataset and unredacted evaluation records remain private.**
 
 Running the gallery requires an **authorized local copy** of the private dataset (`data/`), dataset audit (`results/dataset_audit.json`), and original evaluation record (`results/final_evaluation.json`), together with the gallery dependencies in [requirements-gallery.txt](requirements-gallery.txt):
 
@@ -233,7 +241,7 @@ With 30 test seats, changing one prediction from wrong to right shifts accuracy 
 ## Ethical Considerations
 
 - **Consent.** Volunteers consented to having their photos taken for this project. The 60-photo dataset and full gallery remain private. Before projecting, recording, or sharing any dataset image, permission for that specific audience is confirmed and images are checked for readable screens, documents, or identifying details.
-- **Privacy.** Previews and crops mask the surrounding scene, apply 14-pixel block averaging to obscure tabletop details, and omit EXIF metadata. Raw photos, the full crop dataset, unredacted evaluation records, dataset audits, and recording-only Session 06 crops are kept off GitHub. The public repository publishes only aggregate metrics, source code, and the cleared training example demo.
+- **Privacy.** Previews and crops mask the surrounding scene, apply 14-pixel block averaging to obscure tabletop details, and omit EXIF metadata. The only Session 06 image approved for the public notebook and README screenshot is the filtered crop of Photo 05, seat 3. The separate training preview is also filtered. Raw photos, other test crops, dataset audits and unredacted evaluation records stay private.
 - **Representativeness.** The staged dataset represents one table and limited variation in people, belongings, and lighting. Accuracy at other locations or on a different capture day remains unmeasured.
 - **Consequences of errors.** A false `available` prediction could send a student to a seat already in use. If the system marks a free seat as unavailable, a student might pass it up. Students should check the space in person. A `with_belongings` label does not give anyone permission to move another person’s property.
 - **Responsible use.** SeatSense estimates visible availability at the time of the photo. It cannot determine who owns an item or how long a seat has been unattended. Tracking individuals would turn the system into a surveillance tool. Any use beyond the prototype would require authorization for the location and image use.
@@ -275,7 +283,7 @@ pip install -r requirements.txt
 - `numpy` — deterministic batch ordering and `.npz` checkpoint storage
 - `Pillow` — EXIF orientation, ROI masking, tabletop block averaging, and crop generation
 
-To install the optional Gradio dependency for `src/private_gallery.py` (with an authorized local dataset), run `pip install -r requirements-gallery.txt`.
+For the public Gradio notebook or the separate private gallery, run `pip install -r requirements-gallery.txt`. Only the private gallery requires the local dataset.
 
 *Note: Running training or sensitivity fits requires access to the public ImageNet `MobileNetV2` weights cached or downloaded by `tf.keras` on first use. Input validation checks (`check-train`, `check-test`, `--check-inputs`) run without importing TensorFlow.*
 
@@ -309,7 +317,7 @@ for model, scores in report["full_test"].items():
                  f"{false_available}/{unavailable} false available")
 ```
 
-The public files contain aggregate counts. Checking individual predictions or rerunning inference requires the private records or authorized images.
+The public evaluation JSON contains aggregate counts. The [demo notebook](notebooks/05_seatsense_demo.ipynb) also shows the ground truth and saved predictions for each test seat. Reproducing inference on the original images requires authorized access to the private dataset.
 
 ### Run the automated tests without photos
 
@@ -432,9 +440,9 @@ final-project/
 ├── proposal.md                          # Project proposal and research design
 ├── progress.md                          # Validation-stage progress report & experiment log
 ├── README.md                            # Final report, public verification, and reproduction commands
-├── presentation-link.md                 # Final presentation recording link
+├── presentation-link.md                 # Presentation, live demo and slides
 ├── requirements.txt                     # Shared CLI script dependencies
-├── requirements-gallery.txt             # Optional Gradio dependencies for local private gallery
+├── requirements-gallery.txt             # Gradio dependencies for the demo and private gallery
 ├── src/
 │   ├── prepare_dataset.py               # Alignment, privacy filtering, and paired 224×224 crop builder
 │   ├── seat_manifest.py                 # Shared session, label, crop path, and metadata checks
@@ -455,7 +463,7 @@ final-project/
 │   ├── seatsense_heads.npz              # Trained 3-class softmax head weights (chair_only & chair_and_table)
 │   └── training_results.json            # Session 05 validation metrics & checkpoint fingerprint (test_evaluated: false)
 ├── notebooks/
-│   └── 05_seatsense_demo.ipynb          # Colab inference and Gradio comparison (cleared training example)
+│   └── 05_seatsense_demo.ipynb          # Saved results, Photo 05 preview and live uploads
 ├── results/
 │   ├── pre_training_notes.txt           # Validation-stage strap review and sensitivity protocol
 │   ├── pre_training_notes_public.txt    # Public crop review, sensitivity check, and test protocol summary
@@ -467,7 +475,7 @@ final-project/
 │   └── validation_results.png           # Session 05 validation metrics and confusion matrices
 └── docs/
     ├── SeatSense-demo-preview.jpg       # Privacy-filtered study-region & demo preview (training example)
-    └── SeatSense-gradio-comparison.png  # Side-by-side Gradio results on the cleared example
+    └── SeatSense-gradio-comparison.png  # Gradio comparison with the Photo 05 seat 3 crop
 ```
 
 ## References
